@@ -42,6 +42,8 @@ The operator named Massive Attack's Teardrop, a techno feeling and a grunge feel
 
 The operator asked for a clip in the manner of a fast title-sequence montage on a music channel, with scenes from The Simpsons and other 1990s material. Existing programmes, their characters, theme music and channel logos are protected works. A first full video therefore drew eight invented channels in code. The operator saw it on 2026-11-14 and found the programme repetitive. He asked for real 1990s material, for the set dissolving into tentacle-like agent swarms that slowly take control, for a more professional finish and for an ending that shows the video as made by Claude in an AI agent. Music and song stay as they are. The first version is kept locally as `out/super-intelligence-v1.mp4`.
 
+After the second version he asked for more of the decade's culture and its public figures, found the remote cheap, the child and the morning badly made and the ending weak, and suggested that the threads hint at Claude's symbol at "It wrote this line". The third version adds four public-domain photographs of public figures, draws remote and set with light and shadow, replaces the drawn morning and its child by a photograph, and ends on the mark as a caret. The second version is kept locally as `out/super-intelligence-v2.mp4`. Most photographs of 1990s pop musicians on Wikimedia Commons are share-alike and stay out until the operator decides on the licence of the video. The burst is a hint made from the video's own threads; the logo itself is a protected mark and is not drawn.
+
 He approved two exceptions to album rules for this song on the same day. The video shows real brands and objects in its photographs, and it closes with an end credit.
 
 ### Material
@@ -64,8 +66,9 @@ The stage is a television set late at night, staged in [scene.js](../video/super
 | Sparing and being spared | An ant carries a crumb across the remote, the thumb hangs above it and stays still, then the same mark stands large over the room | The thumb's gesture and the mark's position mirror each other |
 | It cannot be switched off | The thumb switches the set off at the test card, mark and threads stay lit, the set comes back on by itself | The mark outlives the picture |
 | Consent at speed | The decade races past in three rows and the remote drifts out of the frame | The threads carry on |
-| It is ordinary | In the morning the threads are wiring, a child brushes their teeth, the mark is the standby light | The same room in daylight |
-| It is made | The frame shrinks into a preview pane beside its own source code, and a credit names model, tool, music generator and operator | The scene keeps running inside the pane |
+| It was already there | For the one line the machine wrote, the threads near the mark straighten into a burst of rays | The same threads relax again |
+| It is ordinary | In the morning the drawn room gives way to a photograph of a living room from 1998, the threads are faint wiring, and the mark is a small lamp on the television in the photograph | The mark keeps its role in a real room |
+| It is made | The picture goes dark, the mark blinks for the first time, turns out to be a caret and types who made the video | The mark that never blinked |
 
 Whether a viewer reads mark and threads as the superintelligence is an intended reading. No viewer has been asked. The operator's word was tentacles. The threads are kept slow and without attack, because a striking swarm would contradict the last chorus and the album already has a swarm in Jagged Alien Intelligences.
 
