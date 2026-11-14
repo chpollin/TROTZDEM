@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: draft
 created: 2026-10-02
-updated: 2026-10-20
+updated: 2026-11-14
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5), Codex
@@ -28,6 +28,8 @@ TROTZDEM is an experiment with generative AI, an album of songs generated with S
 
 - [jagged-alien-intelligences-production.md](jagged-alien-intelligences-production.md) carries the selected recording, hybrid video treatment, local build and listening-review limits.
 - [promptotyping-production.md](promptotyping-production.md) carries the treatment and production plan for Promptotyping, in which the song's own lyrics become the research material of the artefacts.
+
+- [super-intelligence-production.md](super-intelligence-production.md) carries the core reading, working lyrics, intended sound and silent scene study of Super Intelligence, a song without a recording.
 
 ## Terms
 
