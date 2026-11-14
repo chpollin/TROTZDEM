@@ -398,6 +398,19 @@
           "url": "https://dhcraft.org/Promptotyping/"
         }
       ]
+    },
+    {
+      "slug": "super-intelligence",
+      "title": "Super Intelligence",
+      "poster": 43.0,
+      "accent": "#27c7c0",
+      "note": "Der Song spielt durch, dass Superintelligenz schon angekommen ist. Das ist Fiktion. Er überzeichnet die Kränkung, nie gefragt worden zu sein, und die Faszination am Loslassen. Auch dieser Text ist KI-generiert, darauf spielt die Zeile „It wrote this line“ an.",
+      "sources": [
+        {
+          "text": "IBM. Deep Blue. IBM Heritage.",
+          "url": "https://www.ibm.com/history/deep-blue"
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,6 @@
-// Super Intelligence, silent study. Stage: a brand-free television set late at
+// Super Intelligence. Every time comes from timeline.js; the section logic starts
+// at "song structure" below and adds the choruses, the ant, the bridge and the
+// morning to the course described here. Stage: a brand-free television set late at
 // night. A hand zaps through invented 1990s channels (cartoon, music channel,
 // virtual pet, sitcom, handheld game, rave, teletext, screensaver). From the
 // second round on a small white mark sits in every picture at the same place and
@@ -290,114 +292,267 @@ function progCard(c) {
   c.fillStyle = "#fff"; mono(c, 44); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("END OF BROADCAST", 480, 362);
 }
 
-function drawChannel(c, cut, t) {
-  const lt = t - cut.t;
-  if (cut.ch === "cartoon") progCartoon(c, t);
-  else if (cut.ch === "music") progMusic(c, t);
-  else if (cut.ch === "sitcom") progSitcom(c, t);
-  else if (cut.ch === "game") progGame(c, t);
-  else if (cut.ch === "rave") progRave(c, t);
-  else if (cut.ch === "text") progText(c, t);
-  else if (cut.ch === "saver") progSaver(c, t);
-  else if (cut.dying) progPet(c, t, "dying", Math.max(0, 2 - Math.floor(lt / 0.55)), lt);
-  else progPet(c, t, "alive", cut.t < TL.mark ? 4 : cut.auto ? 0 : 2, lt);
+// ---------------------------------------------------------------- song structure
+
+const S = TL.sec;
+const B = 60 / TL.bpm;
+const linesOf = s => TL.lines.filter(l => l.s === s);
+const L = Object.fromEntries(Object.keys(S).map(s => [s, linesOf(s)]));
+const CHORUS = ["ch1", "ch2", "ch3"];
+function secAt(t) {
+  let cur = "intro";
+  for (const [name, start] of Object.entries(S)) if (t >= start) cur = name;
+  return cur;
+}
+const secEnd = s => { const k = Object.keys(S), i = k.indexOf(s); return i + 1 < k.length ? S[k[i + 1]] : SCENE_END; };
+// A line is shown from its onset to the next onset, so two lines never overlap.
+function lineAt(t) {
+  let cur = null;
+  for (const l of TL.lines) { if (l.t <= t) cur = l; else break; }
+  if (!cur) return null;
+  const i = TL.lines.indexOf(cur), next = TL.lines[i + 1];
+  const end = Math.min(cur.e || Infinity, next ? next.t : SCENE_END, secEnd(cur.s));
+  return t < end ? { ...cur, end } : null;
 }
 
-// ---------------------------------------------------------------- the set
+const V1_ORDER = ["cartoon", "pet", "music", "pet", "game", "pet", "text", "pet", "sitcom", "pet", "rave", "pet"];
+const INTRO_ZAP = 4.78;           // eighth beat of the grid, after the set has warmed up
+const DIED = L.v1a[3].t;         // "The day that I forgot, it died."
+const BEEPING = L.v1b[3].t;       // "and I'm the one who's beeping now."
+const OFF = L.pre2[0].t + (L.pre2[1].t - L.pre2[0].t) * 0.62;   // the human switches the set off
+const GLAD = L.ch3[L.ch3.length - 1].t;
+
+function drawProg(c, ch, t, opts = {}) {
+  if (ch === "cartoon") progCartoon(c, t);
+  else if (ch === "music") progMusic(c, t);
+  else if (ch === "sitcom") progSitcom(c, t);
+  else if (ch === "game") progGame(c, t);
+  else if (ch === "rave") progRave(c, t);
+  else if (ch === "text") progText(c, t);
+  else if (ch === "saver") progSaver(c, t);
+  else if (ch === "card") progCard(c);
+  else if (ch === "snow") snow(c, t);
+  else progPet(c, t, opts.mode || "alive", opts.hearts === undefined ? 4 : opts.hearts, opts.lt || 0);
+}
+
+// What the tube shows at t, as a pure function of the timeline.
+function picture(t) {
+  const s = secAt(t);
+  if (t < INTRO_ZAP) return { ch: "snow" };
+  if (t < S.v1a) {
+    // instrumental intro: the hand is already zapping, the egg has not come up yet
+    const k = Math.floor((t - INTRO_ZAP) / (2 * B));
+    return { ch: ["cartoon", "music", "game", "text", "sitcom", "rave"][k % 6], cutT: INTRO_ZAP + k * 2 * B, p: k % 6 + 1, hand: true };
+  }
+  if (s === "v1a") {
+    if (t >= DIED) return { ch: "pet", cutT: DIED, opts: { mode: "dying", hearts: 0, lt: t - DIED } };
+    const k = Math.floor((t - S.v1a) / (2 * B)), cutT = S.v1a + k * 2 * B;
+    return { ch: V1_ORDER[k % V1_ORDER.length], cutT, p: k % 8 + 1,
+      opts: { hearts: 4 - Math.floor(span(t, S.v1a, DIED) * 3.99) }, hand: true };
+  }
+  if (s === "v1b") {
+    if (t >= BEEPING) return { ch: "pet", cutT: BEEPING, opts: { mode: "human", hearts: 0 } };
+    const k = Math.floor((t - S.v1b) / B), cutT = S.v1b + k * B;
+    return { ch: CHANNELS[(k * 3) % 8], cutT, p: (k * 3) % 8 + 1, opts: { hearts: 0 }, hand: true };
+  }
+  if (s === "pre1") return t < L.pre1[1].t ? { ch: "cartoon", cutT: S.pre1, p: 1, hand: true }
+    : { ch: "sitcom", cutT: L.pre1[1].t, p: 4, hand: true };
+  if (s === "ch1" || s === "ch2") {
+    // One cut per beat stays under three picture changes per second at this tempo.
+    const step = B, k = Math.floor((t - S[s]) / step);
+    return { ch: CHANNELS[(k * 5 + 2) % 8], cutT: S[s] + k * step, p: 20 + k, auto: s === "ch2", torn: s === "ch1" ? 0.6 : 1, opts: { hearts: 0 } };
+  }
+  if (s === "v2a" || s === "v2b") return { ch: "saver", cutT: S.v2a };
+  if (s === "pre2") return t < OFF + 0.8 ? { ch: "card", cutT: S.pre2 } : null;
+  if (s === "brk") return { ch: "pet", cutT: S.brk, opts: { mode: "human", hearts: 0 } };
+  if (s === "bridge") return { ch: "light" };
+  if (s === "ch3") return { ch: "flight" };
+  return null;   // outro: the set is off
+}
 
 // Picture geometry while the tube warms up or collapses: [width, height, alpha].
 function tube(t) {
+  const collapse = t0 => [lerp(1, 0.004, smooth(span(t, t0 + 0.35, t0 + 0.6))),
+    lerp(1, 0.006, smooth(span(t, t0, t0 + 0.35))), 1 - span(t, t0 + 0.6, t0 + 0.8)];
   if (t < TL.on) return null;
-  if (t < TL.off) return [1, outCubic(span(t, TL.on, TL.on + 0.5)), 1];
-  if (t < TL.dark) {
-    return [lerp(1, 0.004, smooth(span(t, TL.off + 0.35, TL.off + 0.6))),
-      lerp(1, 0.006, smooth(span(t, TL.off, TL.off + 0.35))), 1 - span(t, TL.off + 0.6, TL.dark)];
+  if (t < OFF) return [1, outCubic(span(t, TL.on, TL.on + 0.5)), 1];
+  if (t < OFF + 0.8) return collapse(OFF);
+  if (t < S.ch2) return null;
+  if (t < S.outro) return [1, outCubic(span(t, S.ch2, S.ch2 + 0.4)), 1];
+  if (t < S.outro + 0.8) return collapse(S.outro);
+  return null;
+}
+
+function drawLight(c, t) {
+  const g = c.createLinearGradient(0, 0, PW, PH);
+  g.addColorStop(0, `hsl(${(250 + t * 9) % 360},45%,62%)`);
+  g.addColorStop(1, `hsl(${(310 + t * 9) % 360},50%,70%)`);
+  c.fillStyle = g; c.fillRect(0, 0, PW, PH);
+}
+
+function drawBridge(c, t) {
+  drawLight(c, t);
+  // "It found the thing I couldn't find": many drifting points, one of them gets a ring.
+  const found = span(t, L.bridge[1].t, L.bridge[1].t + 1.2), bloom = span(t, L.bridge[2].t, L.bridge[2].t + 1.5);
+  c.fillStyle = "rgba(255,255,255,0.75)";
+  STARS.forEach((s, i) => {
+    const x = (s.z * 977 + i * 53 + t * (6 + (i % 5) * 3)) % PW, y = (i * 131 + s.a * 97) % PH;
+    c.fillRect(x, y, 4, 4);
+    if (i === 41 && found > 0) {
+      c.strokeStyle = `rgba(255,255,255,${found})`; c.lineWidth = 4;
+      c.beginPath(); c.arc(x + 2, y + 2, 60 - 34 * smooth(found), 0, Math.PI * 2); c.stroke();
+    }
+  });
+  if (bloom > 0) { c.fillStyle = `rgba(255,250,235,${0.45 * smooth(bloom)})`; c.fillRect(0, 0, PW, PH); }
+}
+
+// Final chorus: three rows of channels race past in opposite directions. The
+// motion is continuous, so the speed carries no flashing.
+function drawFlight(c, t) {
+  c.fillStyle = "#000"; c.fillRect(0, 0, PW, PH);
+  const lt = t - S.ch3, cw = 320, chH = 240;
+  for (let row = 0; row < 3; row++) {
+    const dir = row % 2 ? -1 : 1, speed = 520 + row * 170, off = lt * speed * dir;
+    const first = Math.floor(-off / cw) - 1;
+    for (let i = first; i < first + 5; i++) {
+      const x = i * cw + off;
+      if (x > PW || x + cw < 0) continue;
+      c.save(); c.beginPath(); c.rect(x, row * chH, cw, chH); c.clip();
+      c.translate(x, row * chH); c.scale(cw / PW, chH / PH);
+      drawProg(c, CHANNELS[((i * 3 + row * 2) % 8 + 8) % 8], t, { hearts: 0, mode: "human" });
+      c.restore();
+    }
   }
-  if (t < TL.wake) return null;
-  return [1, outCubic(span(t, TL.wake, TL.wake + 0.5)), 1];
+  const glad = span(t, GLAD, GLAD + 1.6);
+  if (glad > 0) {
+    const g = c.createRadialGradient(480, 360, 40, 480, 360, 700);
+    g.addColorStop(0, "#fff7dc"); g.addColorStop(1, "#f0b878");
+    c.globalAlpha = smooth(glad); c.fillStyle = g; c.fillRect(0, 0, PW, PH); c.globalAlpha = 1;
+  }
 }
 
 function glowAt(t) {
-  if (!tube(t)) return null;
-  if (t < TL.zap) return GLOW.snow;
-  if (t >= TL.wake) return GLOW.pet;
-  if (t >= TL.card) return GLOW.card;
-  return GLOW[CUTS[cutAt(t)].ch];
+  const p = tube(t) && picture(t);
+  if (!p) return null;
+  if (p.ch === "light" || p.ch === "flight") return t >= GLAD ? "#f0c890" : "#9a7ad0";
+  return GLOW[p.ch] || GLOW.snow;
 }
 
 function drawPicture(ctx, t) {
-  const geo = tube(t);
+  const geo = tube(t), p = geo && picture(t);
   ctx.save();
   ctx.beginPath(); ctx.roundRect(SCR.x, SCR.y, SCR.w, SCR.h, 42); ctx.clip();
   ctx.fillStyle = "#020203"; ctx.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
-  if (geo) {
+  if (p) {
     const [gw, gh, ga] = geo, cx = SCR.x + SCR.w / 2, cy = SCR.y + SCR.h / 2;
     ctx.save();
     ctx.beginPath(); ctx.rect(cx - SCR.w * gw / 2, cy - SCR.h * gh / 2, SCR.w * gw, SCR.h * gh); ctx.clip();
     ctx.globalAlpha = ga;
     ctx.translate(SCR.x, SCR.y); ctx.scale(SCR.w / PW, SCR.h / PH);
-    if (t < TL.zap) snow(ctx, t);
-    else if (t >= TL.wake) progPet(ctx, t, "human", 0, t - TL.wake);
-    else if (t >= TL.card) progCard(ctx);
-    else {
-      const cut = CUTS[cutAt(t)], lt = t - cut.t;
-      drawChannel(ctx, cut, t);
-      // a hand-made cut tears for two frames
-      if (!cut.auto && lt < 0.066) { ctx.globalAlpha = 0.8; snow(ctx, t); ctx.globalAlpha = 1; }
-      if (cut.auto) {
-        // Cuts above three per second would flash across the whole picture, so the
-        // faster the set zaps, the more the channels dissolve into one calm light.
-        const a = smooth(span(1 / cut.d, 2.2, 5)) * 0.86;
-        const g = ctx.createLinearGradient(0, 0, PW, PH);
-        g.addColorStop(0, `hsl(${(250 + t * 14) % 360},45%,62%)`);
-        g.addColorStop(1, `hsl(${(310 + t * 14) % 360},50%,70%)`);
-        ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 0, PW, PH); ctx.globalAlpha = 1;
+    const lt = t - (p.cutT || 0);
+    if (p.ch === "light") drawBridge(ctx, t);
+    else if (p.ch === "flight") drawFlight(ctx, t);
+    else drawProg(ctx, p.ch, t, p.opts);
+    if (p.torn) {
+      // Damaged tape: bands of the same picture slip sideways, ten states per second.
+      const r = mulberry32(Math.floor(t * 10) + 311);
+      for (let i = 0; i < 6; i++) {
+        const y = r() * PH, h = 14 + r() * 70 * p.torn, dx = (r() - 0.5) * 240 * p.torn;
+        ctx.save(); ctx.beginPath(); ctx.rect(0, y, PW, h); ctx.clip(); ctx.translate(dx, 0);
+        drawProg(ctx, p.ch, t, p.opts);
+        ctx.restore();
       }
-      ctx.textBaseline = "alphabetic"; ctx.textAlign = "right"; mono(ctx, 44);
-      ctx.lineWidth = 8; ctx.strokeStyle = "#000"; ctx.fillStyle = C.osd;
-      const label = cut.auto ? "AUTO P" + String(cut.p).padStart(3, "0") : (lt < 1.1 ? "P " + String(cut.p).padStart(2, "0") : "");
-      if (label) { ctx.strokeText(label, PW - 46, 84); ctx.fillText(label, PW - 46, 84); }
+      ctx.fillStyle = "rgba(0,0,0,0.42)"; ctx.fillRect(0, 0, PW, PH);
     }
+    if (p.hand && lt < 0.066) { ctx.globalAlpha = 0.8 * ga; snow(ctx, t); ctx.globalAlpha = ga; }
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "right"; mono(ctx, 44);
+    ctx.lineWidth = 8; ctx.strokeStyle = "#000"; ctx.fillStyle = C.osd;
+    const label = p.auto ? "AUTO P" + String(p.p).padStart(3, "0") : (p.p && lt < 1.1 ? "P " + String(p.p).padStart(2, "0") : "");
+    if (label) { ctx.strokeText(label, PW - 46, 84); ctx.fillText(label, PW - 46, 84); }
     ctx.restore();
     ctx.fillStyle = "rgba(0,0,0,0.2)";
     for (let y = SCR.y; y < SCR.y + SCR.h; y += 4) ctx.fillRect(SCR.x, y, SCR.w, 1.5);
   }
+  // whispered last "ha ha": the cartoon bubble alone, faint, on the dark tube
+  const wh = Math.min(span(t, TL.whisper, TL.whisper + 0.15), 1 - span(t, TL.whisper + 0.7, TL.whisper + 1.1));
+  if (wh > 0) haBubble(ctx, SCR.x + SCR.w * 0.5, SCR.y + SCR.h * 0.45, 1.5, 0.3 * wh);
   const v = ctx.createRadialGradient(SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, SCR.h * 0.45, SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, SCR.w * 0.72);
   v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.55)");
   ctx.fillStyle = v; ctx.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
   ctx.restore();
 }
 
-function drawCaption(ctx, t) {
-  for (const cap of TL.captions) {
-    const a = Math.min(span(t, cap.from, cap.from + 0.3), 1 - span(t, cap.to - 0.3, cap.to));
-    if (a <= 0) continue;
-    ctx.save(); ctx.globalAlpha = a;
-    ctx.font = '52px "Redaction"'; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    const w = ctx.measureText(cap.s).width + 64, y = SCR.y + SCR.h - 86;
-    ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.fillRect(960 - w / 2, y - 42, w, 84);
-    ctx.fillStyle = C.ink; ctx.fillText(cap.s, 960, y + 2);
-    ctx.restore();
-  }
+function haBubble(ctx, x, y, k, alpha) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(k, k);
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = "#141414"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.ellipse(0, 0, 150, 78, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#141414"; mono(ctx, 70); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("HA HA", 0, 4);
+  ctx.restore();
 }
 
-// The thumb rests on the remote while the human zaps, leaves when the set takes
-// over, comes back once to switch it off, and is gone at the end.
+// ---------------------------------------------------------------- camera, hand, ant, child
+
+// Camera keys [t, cx, cy, zoom]. The set fills the frame on "crown" and shrinks on "ant".
+const CAM = (() => {
+  const home = [960, 485, 1], keys = [[0, ...home]];
+  for (const s of ["ch1", "ch2"]) {
+    const l = L[s], end = secEnd(s);
+    keys.push([S[s], ...home], [l[2].t, 960, 485, 1], [l[3].t - 0.2, 960, 485, 1.16], [l[4].t - 0.3, 960, 485, 0.34],
+      [end - 1.3, 960, 485, 0.34], [end - 0.1, ...home]);
+  }
+  keys.push([S.v2a, ...home], [S.v2a + 1.6, 1700, 800, 2.1], [L.v2b[2].t - 0.3, 1700, 800, 2.1],
+    [L.v2b[3].t + 0.6, 960, 485, 0.3], [S.pre2 - 0.9, 960, 485, 0.3], [S.pre2 + 0.2, ...home]);
+  keys.push([S.ch3, ...home], [S.ch3 + 1.2, 960, 485, 1.12], [S.outro, 960, 485, 1.12], [S.outro + 2.5, 960, 520, 0.8]);
+  return keys.sort((a, b) => a[0] - b[0]);
+})();
+function cam(t) {
+  if (t <= CAM[0][0]) return CAM[0].slice(1);
+  for (let i = 1; i < CAM.length; i++) {
+    if (t < CAM[i][0]) {
+      const a = CAM[i - 1], b = CAM[i], k = smooth((t - a[0]) / (b[0] - a[0]));
+      return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)];
+    }
+  }
+  return CAM[CAM.length - 1].slice(1);
+}
+
+// 0 = thumb on the remote, 1 = gone. It lifts on "let go", comes back for the
+// second verse, switches the set off once and is absent from then on.
 function thumbAway(t) {
-  if (t < TL.auto) return 0;
-  if (t < TL.off - 0.7) return smooth(span(t, TL.auto, TL.auto + 2));
-  if (t < TL.off + 0.4) return 1 - smooth(span(t, TL.off - 0.7, TL.off - 0.1));
-  return smooth(span(t, TL.off + 0.4, TL.off + 2.2));
+  const lift = L.ch1[4].t;
+  if (t < lift) return 0;
+  if (t < S.v2a) return smooth(span(t, lift, lift + 1.2));
+  if (t < OFF + 0.4) return 1 - smooth(span(t, S.v2a, S.v2a + 1.2));
+  return smooth(span(t, OFF + 0.4, OFF + 2));
 }
 function pressAt(t) {
-  if (t >= TL.off && t < TL.off + 0.14) return 1;
-  if (t < TL.zap || t >= TL.auto) return 0;
-  const cut = CUTS[cutAt(t)];
-  return cut && t - cut.t < 0.14 ? 1 : 0;
+  if (t >= OFF && t < OFF + 0.14) return 1;
+  const p = t < S.ch1 ? picture(t) : null;
+  return p && p.hand && t - p.cutT < 0.14 ? 1 : 0;
+}
+// The ant crosses the remote from left to right during the second verse.
+function antX(t) { return lerp(-135, 135, span(t, S.v2a + 1.2, L.v2b[2].t)); }
+function drawAnt(ctx, x, y, t) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.strokeStyle = "#d8d2c4"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+  for (let i = -1; i <= 1; i++) {
+    const w = Math.sin(t * 14 + i * 2) * 3;
+    ctx.beginPath(); ctx.moveTo(i * 5, 0); ctx.lineTo(i * 6 + w, -9); ctx.moveTo(i * 5, 0); ctx.lineTo(i * 6 - w, 9); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(11, -1); ctx.lineTo(18, -6); ctx.moveTo(11, 1); ctx.lineTo(18, 6); ctx.stroke();
+  ctx.fillStyle = "#efe9da";
+  ctx.beginPath(); ctx.ellipse(-8, 0, 6, 4.4, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(1, 0, 3.6, 3, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(8.5, 0, 4, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ffe14a"; ctx.fillRect(13, -3, 5, 5);   // the crumb
+  ctx.restore();
 }
 function drawRemote(ctx, t) {
-  const press = pressAt(t), away = thumbAway(t);
-  ctx.save(); ctx.translate(1730, 860); ctx.rotate(-0.2);
+  const press = pressAt(t), away = thumbAway(t), s = secAt(t);
+  // "Hands off the wheel": in the final chorus the remote drifts out of the frame.
+  const drift = s === "ch3" || s === "outro" ? smooth(span(t, S.ch3, S.ch3 + 5)) : 0;
+  ctx.save(); ctx.translate(1730 + drift * 420, 860 - drift * 160); ctx.rotate(-0.2 + drift * 1.4);
+  ctx.globalAlpha = 1 - drift;
   ctx.fillStyle = "#1c1c21"; ctx.strokeStyle = C.edge; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.roundRect(-110, -250, 220, 520, 34); ctx.fill(); ctx.stroke();
   ctx.fillStyle = press ? "#ff3030" : "#3a0d0d";
@@ -406,40 +561,126 @@ function drawRemote(ctx, t) {
   ctx.fillStyle = "#33343c";
   for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(-60 + k * 60, -150 + r * 54, 17, 0, Math.PI * 2); ctx.fill(); }
   ctx.fillStyle = "#4a4b55"; ctx.beginPath(); ctx.roundRect(-62, 80, 124, 60, 22); ctx.fill();
-  ctx.translate(away * 330, away * 300 + press * 9);
-  ctx.globalAlpha = 1 - away;
+  const antOn = t >= S.v2a + 1.2 && t < L.v2b[2].t;
+  if (antOn) drawAnt(ctx, antX(t), -69, t);
+  // "I lift my hand and hold it still": the thumb hangs above the ant and does not come down.
+  const hover = antOn ? smooth(span(t, L.v2b[0].t, L.v2b[0].t + 0.9)) * (1 - smooth(span(t, L.v2b[1].t + 0.6, L.v2b[2].t))) : 0;
+  ctx.translate(away * 330 + hover * (antX(t) - 8), away * 300 + press * 9 - hover * 150);
+  ctx.globalAlpha = (1 - away) * (1 - drift) * (1 - hover * 0.25);
   ctx.fillStyle = "#3a3134"; ctx.beginPath(); ctx.ellipse(40, 190, 62, 150, -0.35, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "#4a3f42"; ctx.beginPath(); ctx.ellipse(8, 96, 34, 26, -0.35, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
+// Outro: a child stands on tiptoe in the morning light and brushes their teeth.
+function drawKid(ctx, t) {
+  const a = span(t, S.outro + 0.6, S.outro + 2);
+  if (a <= 0) return;
+  // in from the left, a stop at the sink, and off to the right when the band returns
+  const x = lerp(-260, 250, smooth(span(t, S.outro + 0.6, L.outro[1].t + 0.5))) + 2300 * smooth(span(t, 217, 224.5));
+  const tip = smooth(span(t, L.outro[1].t, L.outro[1].t + 0.8)) * 22;
+  ctx.save(); ctx.translate(x, 1010 - tip); ctx.globalAlpha = a; ctx.fillStyle = "#0a0a0d";
+  ctx.beginPath(); ctx.roundRect(-52, -210, 104, 230, 40); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -262, 58, 0, Math.PI * 2); ctx.fill();
+  ctx.fillRect(-34, 10, 24, 40 + tip); ctx.fillRect(10, 10, 24, 40 + tip);
+  const b = Math.sin(t * 16) * 9;
+  ctx.strokeStyle = "#0a0a0d"; ctx.lineWidth = 20; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(40, -170); ctx.lineTo(74, -226); ctx.stroke();
+  ctx.strokeStyle = "#d8d2c4"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(74, -230); ctx.lineTo(40 + b, -246); ctx.stroke();
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- lyrics
+
+const CHORUS_FACE = { ch1: "Redaction20", ch2: "Redaction35", ch3: "Redaction" };
+function drawLyrics(ctx, t) {
+  const l = lineAt(t);
+  if (!l) return;
+  const a = span(t, l.t, l.t + 0.12);
+  ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (CHORUS.includes(l.s)) {
+    // Chorus lines leave the subtitle box. They stay at frame size while the set shrinks behind them.
+    ctx.font = `100px "${CHORUS_FACE[l.s]}"`;
+    const size = Math.min(150, 100 * 1560 / ctx.measureText(l.text).width);
+    ctx.font = `${size}px "${CHORUS_FACE[l.s]}"`;
+    ctx.lineJoin = "round"; ctx.lineWidth = size * 0.16; ctx.strokeStyle = "rgba(0,0,0,0.85)"; ctx.fillStyle = C.ink;
+    ctx.strokeText(l.text, 960, 500); ctx.fillText(l.text, 960, 500);
+  } else if (l.machine) {
+    // The one line the machine wrote types itself in the interface face.
+    const n = Math.round(span(t, l.t, l.t + (l.end - l.t) * 0.45) * l.machine.length);
+    const rest = t > l.t + (l.end - l.t) * 0.55 ? l.text.slice(l.machine.length) : "";
+    ctx.font = '52px "Redaction"'; const wr = ctx.measureText(l.text.slice(l.machine.length)).width;
+    mono(ctx, 44, false); const wm = ctx.measureText(l.machine).width, w = wm + wr + 64, x0 = 960 - (wm + wr) / 2;
+    ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.fillRect(960 - w / 2, 810, w, 84);
+    ctx.textAlign = "left"; ctx.fillStyle = C.osd;
+    ctx.fillText(l.machine.slice(0, n) + (n < l.machine.length || Math.floor(t * 3) % 2 ? "_" : ""), x0, 854);
+    ctx.font = '52px "Redaction"'; ctx.fillStyle = C.ink; ctx.fillText(rest, x0 + wm, 854);
+  } else {
+    ctx.font = '52px "Redaction"';
+    const w = ctx.measureText(l.text).width + 64;
+    ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.fillRect(960 - w / 2, 810, w, 84);
+    ctx.fillStyle = C.ink; ctx.fillText(l.text, 960, 854);
+  }
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- frame
+
 function drawScene(ctx, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1; ctx.shadowBlur = 0;
-  ctx.fillStyle = C.room; ctx.fillRect(0, 0, W, H);
-  const z = lerp(1, 0.46, smooth(span(t, TL.zoom, TL.end - 0.4)));
-  ctx.translate(960, 485); ctx.scale(z, z); ctx.translate(-960, -485);
+  const dawn = smooth(span(t, S.outro + 0.5, S.outro + 5));
+  ctx.fillStyle = dawn > 0 ? `rgb(${Math.round(5 + dawn * 44)},${Math.round(5 + dawn * 46)},${Math.round(7 + dawn * 56)})` : C.room;
+  ctx.fillRect(0, 0, W, H);
+  if (dawn > 0) {
+    // window light falling across the wall
+    ctx.fillStyle = `rgba(255,236,200,${0.13 * dawn})`;
+    ctx.beginPath(); ctx.moveTo(0, 120); ctx.lineTo(760, 0); ctx.lineTo(1180, 0); ctx.lineTo(0, 560); ctx.closePath(); ctx.fill();
+  }
+  const [cx, cy, z] = cam(t);
+  ctx.translate(960, 485); ctx.scale(z, z); ctx.translate(-cx, -cy);
 
   const glow = glowAt(t);
   if (glow) {
     const g = ctx.createRadialGradient(960, 485, 300, 960, 485, 1500);
     g.addColorStop(0, glow); g.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.22 * tube(t)[2]; ctx.fillStyle = g; ctx.fillRect(-1200, -900, 4320, 2880); ctx.globalAlpha = 1;
+    ctx.globalAlpha = 0.22 * tube(t)[2]; ctx.fillStyle = g; ctx.fillRect(-2400, -1800, 6720, 4680); ctx.globalAlpha = 1;
   }
   ctx.fillStyle = C.set; ctx.strokeStyle = C.edge; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.roundRect(SCR.x - 52, SCR.y - 40, SCR.w + 104, SCR.h + 110, 44); ctx.fill(); ctx.stroke();
   ctx.fillStyle = "#101013"; ctx.fillRect(SCR.x + 60, SCR.y + SCR.h + 70, 150, 26); ctx.fillRect(SCR.x + SCR.w - 210, SCR.y + SCR.h + 70, 150, 26);
-  ctx.fillStyle = tube(t) ? "#39ff6a" : "#1d3a24"; ctx.beginPath(); ctx.arc(SCR.x + SCR.w - 20, SCR.y + SCR.h + 36, 7, 0, Math.PI * 2); ctx.fill();
+  const LED = { x: SCR.x + SCR.w - 20, y: SCR.y + SCR.h + 36 };
+  ctx.fillStyle = tube(t) ? "#39ff6a" : "#1d3a24"; ctx.beginPath(); ctx.arc(LED.x, LED.y, 7, 0, Math.PI * 2); ctx.fill();
 
   drawPicture(ctx, t);
 
   // The mark belongs to no channel: it is drawn after the picture and outlives it.
-  const ma = span(t, TL.mark, TL.mark + 0.9);
+  // In the morning it settles where the standby light sits and is an ordinary lamp.
+  const ma = span(t, S.v1b, S.v1b + 0.9);
   if (ma > 0) {
-    ctx.save(); ctx.globalAlpha = ma; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#ffffff"; ctx.shadowBlur = 34;
-    ctx.fillRect(MARK.x - MARK.s / 2, MARK.y - MARK.s / 2, MARK.s, MARK.s);
+    const k = smooth(span(t, S.outro + 1, S.outro + 4.5));
+    const size = lerp(MARK.s, 12, k);
+    ctx.save(); ctx.globalAlpha = ma; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#ffffff"; ctx.shadowBlur = lerp(34, 10, k);
+    ctx.fillRect(lerp(MARK.x, LED.x, k) - size / 2, lerp(MARK.y, LED.y, k) - size / 2, size, size);
     ctx.restore();
   }
-  drawCaption(ctx, t);
   drawRemote(ctx, t);
+  drawKid(ctx, t);
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // "And maybe something I can't see": the same mark, huge and faint, over the whole room.
+  const over = Math.min(span(t, L.v2b[2].t, L.v2b[3].t + 0.6), 1 - span(t, S.pre2 - 1, S.pre2));
+  if (over > 0) {
+    ctx.save(); ctx.globalAlpha = 0.5 * smooth(over); ctx.fillStyle = "#fff"; ctx.shadowColor = "#fff"; ctx.shadowBlur = 120;
+    ctx.fillRect(960 - 130, 36, 260, 260); ctx.restore();
+  }
+  // backing "ha ha": the cartoon bubble pops into the frame, never as a caption
+  for (const h of TL.haha) {
+    const a = Math.min(span(t, h, h + 0.08), 1 - span(t, h + 0.6, h + 0.85));
+    if (a > 0) haBubble(ctx, 1520, 250, 1.1 + 0.15 * Math.sin((t - h) * 20), a);
+  }
+  drawLyrics(ctx, t);
+  const out = span(t, SCENE_END - 1.6, SCENE_END - 0.2);
+  if (out > 0) { ctx.fillStyle = `rgba(0,0,0,${smooth(out)})`; ctx.fillRect(0, 0, W, H); }
 }

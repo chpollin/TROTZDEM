@@ -16,7 +16,7 @@ related: [songwriting-guidelines.md, video-pipeline-architecture.md, journal.md]
 
 # Super Intelligence Production
 
-Super Intelligence is a song in development for the album. It has working lyrics and a silent scene study, and it has no recording. The operator has accepted neither the lyrics nor the study, and the song is not registered in `video/songs.json`.
+Super Intelligence is a new song for the album with a code-only video. The operator chose the recording on 2026-11-14 from six takes generated in his Suno account. His acceptance of the video, of the context note and of publication is open.
 
 ## Core reading
 
@@ -38,9 +38,9 @@ The lyrics make no claim about AI research, so the song needs no `sources` entry
 
 The operator named Massive Attack's Teardrop, a techno feeling and a grunge feeling as references. The working plan maps them onto the three states of the song. The verses keep a slow trip-hop pulse, the choruses bring distorted guitars for the injury, and the last chorus opens into a running bass drum at double time. A small 8-bit beep motif runs through all three, so that the genres read as one song. The motif is the pet's beep from the first verse, and it ties the song to the Nintendocore core of the album. These are intentions in the style prompt and say nothing about a recording.
 
-## Silent scene study
+## Treatment
 
-The operator asked for a clip in the manner of a fast title-sequence montage on a music channel, with scenes from The Simpsons and other 1990s material. Existing programmes, their characters, theme music and channel logos are protected works, and the album stages its songs without real brands. The study therefore keeps the principle of the request and draws every channel itself.
+The operator asked for a clip in the manner of a fast title-sequence montage on a music channel, with scenes from The Simpsons and other 1990s material. Existing programmes, their characters, theme music and channel logos are protected works, and the album stages its songs without real brands. The video therefore keeps the principle of the request and draws every channel itself. A silent study on a placeholder grid came first and was replaced by the full scene once the recording existed.
 
 The stage is a television set late at night, staged in [scene.js](../video/super-intelligence/scene.js). A thumb on a remote zaps through eight invented channels, which are a flat cartoon with a "HA HA" speech bubble, a music channel with a caption block, a virtual pet in a plastic egg with three buttons, a sitcom with a laugh sign, a handheld game, a rave, a teletext page and a screensaver.
 
@@ -57,20 +57,31 @@ Whether a viewer reads the white mark as the superintelligence is an intended re
 
 The dissolve during the fast zapping has a second reason. Cuts above three per second would flash across the whole picture, so the scene lowers their contrast as the rate rises, and the rave channel moves its light smoothly.
 
-## Timing
+## How the treatment follows the song
 
-[timeline.js](../video/super-intelligence/timeline.js) holds editorial placeholders on a 78 BPM grid, chosen for the planned trip-hop pulse. Nothing in it is measured. The study covers the first verse and the second pre-chorus and has no chorus section. With a recording, `tools/prepare_local.py` produces the timing report, the timeline is rewritten from it, and `analysis.js`, which is a placeholder for the shared player, is regenerated.
+The full scene adds four things to the table above. In each of the first two choruses the picture tears like damaged tape, the lyric leaves the subtitle box, and the camera pulls back on "an ant beneath your thumb" until the set is small in the room. In the second verse an ant carries a crumb across the remote, the thumb hangs above it and stays still, and afterwards the same white mark stands large over the whole room. In the bridge the channels dissolve into calm light, and "It wrote this line." types itself as the only line in the interface face. In the final chorus all channels race past in three rows and the remote drifts out of the frame. In the morning the set is off, a child brushes their teeth on tiptoe, and the mark sits where the standby light is.
+
+Human lines are set in Redaction and the one machine sentence in Space Mono. The chorus uses a damaged Redaction grade in the first two choruses and the regular cut in the last. A line is shown from its onset to the next onset, so two lines never overlap, and the heaviest damage grades are not used, because both were known weaknesses of earlier videos.
+
+## Recording and timing
+
+The source is the official MP3 download of the chosen take, kept as `source/original.mp3` with its hash in `source/meta.json`. A WAV download was requested and did not arrive. The take runs at about 111 BPM, while the style prompt asked for 78, and Suno sang the written lyrics almost word for word.
+
+[timeline.js](../video/super-intelligence/timeline.js) holds the line onsets, written from the forced alignment and checked against the free transcription and the vocal phrase starts of `source/timing-report.md`. Its header names every correction. The aligner failed across the instrumental break, so the four bridge lines are timed from the transcription and the phrase starts. The backing "(ha ha)" of the first two choruses and the whispered last "ha ha" could not be located and stay out of the picture. Three sung variants the transcription hears differently are listed there as listening items.
 
 ## Local build and checks
 
-`source/audio.wav` is a silent track, because the renderer expects an audio file. From `video/` the study renders with the existing environment.
+From `video/` the song renders with the existing environment.
 
 ```powershell
-.venv\Scripts\python tools\render.py super-intelligence --name super-intelligence-study --workers 2
+.venv\Scripts\python tools\prepare_local.py super-intelligence --language en
+.venv\Scripts\python tools\render.py super-intelligence --workers 2 --phone
 ```
 
-On 2026-11-14 the syntax checks of scene and timeline passed, a repeatability check over nine times returned identical frames in repeated order and in a fresh page, and the full export decoded without error with matching stream durations. Stills from all sections and frames from the export were inspected as contact sheets. A first pass showed the channel number over the teletext clock and a detached thumb in the final wide shot, and both were corrected. Motion was inspected only through stills, so the rhythm of the cuts is unjudged.
+On 2026-11-14 the syntax checks of scene and timeline passed, and a repeatability check over seventeen times across the song returned identical frames in repeated order and in a fresh page. Stills from every section were inspected as contact sheets and two frames at larger size. Nobody has listened to the take against the picture, so perceptual sync is unverified. The export checks are recorded in the journal.
 
-## Publication boundary
+The album builder takes its line cues for the page from the raw forced alignment. The highlighted line on the album page can therefore be wrong in the bridge, where the alignment failed, while the video shows the corrected times.
 
-The Pages workflow would copy `suno-lyrics.txt`, `scene.js` and `timeline.js` of an unregistered song into the published tree. The commit of this study therefore stays local until the operator accepts the lyrics or the workflow filter covers unregistered songs.
+## Album entry and publication boundary
+
+`video/songs.json` carries the entry with a proposed context note, which names the arrived superintelligence as fiction, and `making.txt` holds the paragraph for the page. The teletext headline about a computer beating a chess champion rests on IBM's account of Deep Blue's 1997 match, which the entry lists as its source. The commits stay local. The release upload of the web encode and the push that publishes the page are the operator's.
