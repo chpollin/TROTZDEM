@@ -26,7 +26,7 @@ The operator's own reflections and a private chat among colleagues informed the 
 
 ## Maintained sources
 
-[lyrics.txt](../video/super-intelligence/lyrics.txt) carries the working lyrics. The operator decided that this song is English throughout and carries no dialect, which departs from the language rule in [songwriting-guidelines.md](songwriting-guidelines.md) for this song. The draft does not yet carry the album features named there, such as an outburst in capitals, a collapse at the end and a self-ironic line. A revision against the guidelines and a Suno style prompt are open.
+[suno-lyrics.txt](../video/super-intelligence/suno-lyrics.txt) carries the working lyrics with their structure and delivery tags, and [style-prompt.txt](../video/super-intelligence/style-prompt.txt) the music direction with the exclude field pop, clean vocals, polished and autotune. The operator decided that this song is English throughout and carries no dialect, which departs from the language rule in [songwriting-guidelines.md](songwriting-guidelines.md) for this song. Of the album features named there, the tagged lyrics carry one outburst in capitals in the second chorus and a small whispered last line. A self-ironic line is still missing.
 
 Three figures carry the text. The speaker is the same person as sorcerer and as ant. The superintelligence stays silent and is recognisable only through what it does. A friend answers with "ha ha" and keeps laughing when the speaker stops.
 
@@ -34,7 +34,7 @@ The lyrics make no claim about AI research, so the song needs no `sources` entry
 
 ## Intended sound
 
-The operator named Massive Attack's Teardrop, a techno feeling and a grunge feeling as references. The working plan maps them onto the three states of the song. The verses keep a slow trip-hop pulse, the choruses bring distorted guitars for the injury, and the last chorus opens into a running bass drum at double time. A small melodic figure is meant to run through all three, so that the genres read as one song. These are intentions for a Suno prompt and say nothing about a recording.
+The operator named Massive Attack's Teardrop, a techno feeling and a grunge feeling as references. The working plan maps them onto the three states of the song. The verses keep a slow trip-hop pulse, the choruses bring distorted guitars for the injury, and the last chorus opens into a running bass drum at double time. A small 8-bit beep motif runs through all three, so that the genres read as one song. The motif is the pet's beep from the first verse, and it ties the song to the Nintendocore core of the album. These are intentions in the style prompt and say nothing about a recording.
 
 ## Silent scene study
 
@@ -71,4 +71,4 @@ On 2026-11-14 the syntax checks of scene and timeline passed, a repeatability ch
 
 ## Publication boundary
 
-The Pages workflow would copy `lyrics.txt`, `scene.js` and `timeline.js` of an unregistered song into the published tree. The commit of this study therefore stays local until the operator accepts the lyrics or the workflow filter covers unregistered songs.
+The Pages workflow would copy `suno-lyrics.txt`, `scene.js` and `timeline.js` of an unregistered song into the published tree. The commit of this study therefore stays local until the operator accepts the lyrics or the workflow filter covers unregistered songs.

@@ -38,7 +38,7 @@ const CUTS = [];
   TL.wake = TL.off + 5 * BEAT;    // the set comes back on by itself
   TL.zoom = TL.wake + 6 * BEAT;
   TL.end = TL.wake + 11 * BEAT;
-  // Lines from the working lyrics in lyrics.txt, shown as captions.
+  // Lines from the working lyrics in suno-lyrics.txt, shown as captions.
   TL.captions = [
     { from: TL.death + 0.9, to: TL.auto - 0.2, s: "the day that I forgot, it died." },
     { from: TL.auto + 3 * BEAT, to: TL.card - 0.3, s: "It's moving faster than I can." },
