@@ -27,7 +27,7 @@ generated-with: Claude Code (Claude Opus 5.5), Codex
 - The posts announcing the album (LinkedIn, Mastodon, Bluesky, Patreon) are written and wait for the operator to publish them.
 - Two corrections found during the source work wait to be applied in the vault. The Data Librarian materials cite Wiener's Cybernetics (1961) for the sorcerer's apprentice warning, while the read source is Wiener (1960) in Science, and the vault's Repo-Verzeichnis lists Second Brain without a remote although chpollin/second-brain-vault is public.
 - The accent #5468ff of "Bin ich noch der Expert?" reaches 4.4:1 against the page surface, and the page lifts it for text where relative colour syntax is supported. This note is to be placed in the album page section of [video-pipeline-architecture.md](video-pipeline-architecture.md).
-- Super Intelligence has working lyrics and a silent scene study, see [super-intelligence-production.md](super-intelligence-production.md). Open are the operator's acceptance of lyrics, style prompt and treatment, a self-ironic line and a recording. The commit stays unpushed, because the Pages workflow would publish the unaccepted lyrics.
+- Super Intelligence has working lyrics and a silent scene study, see [super-intelligence-production.md](super-intelligence-production.md). Three independent reviews of lyrics and style prompt were worked in on 2026-11-14, and six takes were generated in the operator's Suno account from that version. Open are the operator's choice of a take, his decisions on one machine line in the break and on a context note that names the arrived superintelligence as fiction, and his acceptance of the video treatment. The commit stays unpushed, because the Pages workflow would publish the unaccepted lyrics.
 
 ## 2026-11-14
 
