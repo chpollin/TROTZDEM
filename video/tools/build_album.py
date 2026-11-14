@@ -122,6 +122,20 @@ def live_data(song_dir, display):
                 start = words[1]["start"] - 0.3
             cues.append([round(start, 2), j])
             i = j + 1
+    # A song may keep its corrected line onsets as <song>/cues.json, a list of [seconds, text]
+    # written from its timeline. They replace the cues of the raw alignment, which runs wrong
+    # wherever the aligner failed and the timeline was corrected by hand.
+    corrected = song_dir / "cues.json"
+    if corrected.exists():
+        lines = [norm(line) for line in display.splitlines()]
+        cues, i = [], 0
+        for start, text in json.loads(corrected.read_text(encoding="utf-8")):
+            key = norm(text)
+            j = next((k for k in range(i, len(lines)) if key and lines[k] and (key in lines[k] or lines[k] in key)), None)
+            if j is None:
+                continue
+            cues.append([round(start, 2), j])
+            i = j + 1
     return {"rate": 10, "envelope": envelope, "cues": cues}
 
 

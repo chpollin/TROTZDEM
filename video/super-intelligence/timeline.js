@@ -20,7 +20,6 @@
 // Tempo: 111 BPM on every 16 s window of the instrumental stem except one near the
 // end, first beat 0.46 s. The style prompt asked for 78.
 export const SCENE_TITLE = "Super Intelligence";
-export const BEAT = 60 / 111;
 
 export const TL = {
   bpm: 111,
@@ -75,7 +74,5 @@ export const TL = {
     { s: "outro", t: 207.30, e: 210.5, text: "I stand and watch and let them be." },
     { s: "outro", t: 211.22, e: 217.0, text: "It's just the morning. It's just home." },
   ],
-  haha: [],        // see the note above
-  whisper: 9999,   // see the note above
 };
 export const SCENE_END = 226.0;

@@ -16,7 +16,7 @@ related: [songwriting-guidelines.md, video-pipeline-architecture.md, journal.md]
 
 # Super Intelligence Production
 
-Super Intelligence is a new song for the album with a code-only video. The operator chose the recording on 2026-11-14 from six takes generated in his Suno account. His acceptance of the video, of the context note and of publication is open.
+Super Intelligence is the twentieth song of the album, with a hybrid video of freely licensed photographs and code. The operator chose the recording on 2026-11-14 from six takes generated in his Suno account, and he had the fourth version of the video published on the same day. He has not said that he accepts it, and nobody has listened to the take against the picture. What is open stands in the journal.
 
 ## Core reading
 
@@ -26,35 +26,32 @@ The operator's own reflections and a private chat among colleagues informed the 
 
 ## Maintained sources
 
-[suno-lyrics.txt](../video/super-intelligence/suno-lyrics.txt) carries the working lyrics with their structure and delivery tags, and [style-prompt.txt](../video/super-intelligence/style-prompt.txt) the music direction with the exclude field pop, clean vocals, polished and autotune. The operator decided that this song is English throughout and carries no dialect, which departs from the language rule in [songwriting-guidelines.md](songwriting-guidelines.md) for this song. Of the album features named there, the tagged lyrics carry two outbursts in capitals in the second chorus, a small whispered last line and the self-referential line "It wrote this line". The machine does not speak, by the operator's decision that the superintelligence stays silent, and the song has no collapse with broken-off words.
+[suno-lyrics.txt](../video/super-intelligence/suno-lyrics.txt) carries the lyrics with their structure and delivery tags, and [style-prompt.txt](../video/super-intelligence/style-prompt.txt) the music direction with its exclude field. The operator decided that this song is English throughout and carries no dialect, which departs from the language rule in [songwriting-guidelines.md](songwriting-guidelines.md) for this song.
 
-The style prompt departs from the album's genre core and its standard exclude list. It leads with trip-hop and grunge, describes the 8-bit motif instead of naming Nintendocore, and drops "clean vocals" from the exclusions, because a production review expected the genre name to pull the choruses towards metalcore and the exclusion to work against the close verse voice. Both expectations are a reviewer's judgement without a test.
+Three figures carry the text. The speaker is the same person as sorcerer and as ant. The superintelligence stays silent and is recognisable only through what it does. A friend answers with "ha ha" and keeps laughing when the speaker stops. Of the album features the guidelines name, the lyrics carry two outbursts in capitals in the second chorus, a small whispered last line and the self-referential line "It wrote this line". The machine does not speak, and the song has no collapse with broken-off words.
 
-Three figures carry the text. The speaker is the same person as sorcerer and as ant. The superintelligence stays silent and is recognisable only through what it does. A friend answers with "ha ha" and keeps laughing when the speaker stops.
+Three independent reviews with fresh context read lyrics and prompt before the takes were generated, one for lyric craft, one for how Suno would realise them and one for the fit with the album and a first listener. Their main effects were the chorus tag "Hands off the wheel, and I let go", the phrases "crown of all creation" and "an ant beneath your thumb", the sorcerer line "I called it up", shorter second pre-chorus and outro, and a style prompt that describes the 8-bit motif instead of naming Nintendocore. Not taken up were a machine line in the break, which the operator's decision for a silent superintelligence excludes, and a final chorus that breaks off mid-word. The album review also noted that "let go" can be read as a suicide motif; binding it to the wheel and changing "all alone" to "on their own" weakens that reading without removing it.
 
-The lyrics make no claim about AI research, so the song needs no `sources` entry at this stage. The teletext headline in the study, a computer beating a chess champion, alludes to Deep Blue and Kasparov in 1997. It has no read source yet and is checked or removed before publication.
+The lyrics make no claim about AI research. The song sets a superintelligence that has arrived, which is fiction, and the context note in `video/songs.json` says so.
 
-## Intended sound
+## Sound
 
-The operator named Massive Attack's Teardrop, a techno feeling and a grunge feeling as references. The working plan maps them onto the three states of the song. The verses keep a slow trip-hop pulse, the choruses bring distorted guitars for the injury, and the last chorus opens into a running bass drum at double time. A small 8-bit beep motif runs through all three, so that the genres read as one song. The motif is the pet's beep from the first verse, and it ties the song to the Nintendocore core of the album. These are intentions in the style prompt and say nothing about a recording.
+The operator named Massive Attack's Teardrop, a techno feeling and a grunge feeling as references, and the style prompt maps them onto verses, choruses and the last chorus, with a small 8-bit beep motif through all three. It departs from the album's genre core and its standard exclude list, because the production review expected the genre name Nintendocore to pull the choruses towards metalcore and the exclusion of clean vocals to work against the close verse voice. Both expectations are a reviewer's judgement without a test.
+
+The chosen take does not follow the prompt in tempo. The prompt asked for 78 BPM, and the instrumental stem measures about 111. Suno sang the written lyrics almost word for word. Whether the last chorus opens into double time and whether the whispered last line is audible cannot be told from the measurements, and nobody has reported on it by ear.
 
 ## Treatment
 
-The operator asked for a clip in the manner of a fast title-sequence montage on a music channel, with scenes from The Simpsons and other 1990s material. Existing programmes, their characters, theme music and channel logos are protected works. A first full video therefore drew eight invented channels in code. The operator saw it on 2026-11-14 and found the programme repetitive. He asked for real 1990s material, for the set dissolving into tentacle-like agent swarms that slowly take control, for a more professional finish and for an ending that shows the video as made by Claude in an AI agent. Music and song stay as they are. The first version is kept locally as `out/super-intelligence-v1.mp4`.
+The video is in its fourth version. The operator first asked for a fast montage with scenes from existing 1990s programmes. Those are protected works, so a first video drew invented channels in code. He found it repetitive and asked in three further rounds for real material, a swarm that slowly takes control, a more professional finish, a hint at the spark of a chat interface, and finally for the arc described below. The earlier versions are kept locally as `out/super-intelligence-v1.mp4` to `-v3.mp4`, and the journal entry of 2026-11-14 tells how each followed from his feedback.
 
-After the second version he asked for more of the decade's culture and its public figures, found the remote cheap, the child and the morning badly made and the ending weak, and suggested that the threads hint at Claude's symbol at "It wrote this line". The third version adds four public-domain photographs of public figures, draws remote and set with light and shadow, replaces the drawn morning and its child by a photograph, and ends on the mark as a caret. The second version is kept locally as `out/super-intelligence-v2.mp4`. Most photographs of 1990s pop musicians on Wikimedia Commons are share-alike and stay out until the operator decides on the licence of the video. The burst is a hint made from the video's own threads; the logo itself is a protected mark and is not drawn.
-
-He approved two exceptions to album rules for this song on the same day. The video shows real brands and objects in its photographs, and it closes with an end credit.
-
+Three exceptions to album rules hold for this song by the operator's decision of 2026-11-14. The video shows real brands and objects in its photographs, it shows a chat interface, and it closes with an end credit.
 ### Material
 
-Newspaper pages of the 1990s are protected, so the programme uses photographs and documents under free licences, taken from Wikimedia Commons, and sets real events in its own words. [source-manifest.json](../video/super-intelligence/source-manifest.json) records each file with its Commons page, licence, author, stored size and hash. Only public-domain, CC0 and CC BY files are used, because share-alike files would bind the licence of the video. The licence fields come from the Commons API. The year in a caption is the date of the image record, and for Deep Blue the year of the match as IBM's account gives it. The text on the first-website panel quotes one phrase from CERN's restored first website.
+Newspaper pages of the 1990s are protected, so the programme uses photographs and documents under free licences, taken from Wikimedia Commons, and sets real events in its own words. [source-manifest.json](../video/super-intelligence/source-manifest.json) records each file with its Commons page, licence, author, stored size and hash. Only public-domain, CC0 and CC BY files are used, because share-alike files would bind the licence of the video. The licence fields come from the Commons API and were compared with the licence templates on each file page, see the journal. The year in a caption is the date of the image record, and for Deep Blue the year of the match as IBM's account gives it. The text on the first-website panel quotes one phrase from CERN's restored first website.
 
 The decade that feels safe in retrospect is the decade in which the web was opened and a machine beat the chess world champion. The programme carries that argument by placing both among the Love Parade, the comet and the Game Boy.
 
 ### Course of the video
-
-After the third version the operator asked for the arc the song itself has, a passage from the 1990s, when everything still seemed fine, into an ever faster present and on to a science-fiction world around 2030. He also proposed that the ending turn into a chat interface in which a prompt sets off recursive self-improvement, and he left design and message to the session. The fourth version is that passage. The third is kept locally as `out/super-intelligence-v3.mp4`.
 
 A clock in the upper left runs from 1990 to 2030. Four things age along it.
 
@@ -76,6 +73,7 @@ Whether a viewer reads mark and threads as the superintelligence is an intended 
 Human lines are set in Redaction throughout and the one machine sentence in Space Mono. The chorus uses a damaged Redaction grade in the first two choruses and the regular cut in the last. A line is shown from its onset to the next onset, so two lines never overlap. Picture changes stay under three per second; the acceleration of the last third is carried by continuous motion, the scrolling feed and the racing rows.
 
 The end credit names Claude Fable 5.2 in Claude Code, Suno and the operator, and uses the project's own wording, context engineering and agentic engineering. The operator had not fixed a wording when it was built.
+
 ## Recording and timing
 
 The source is the official MP3 download of the chosen take, kept as `source/original.mp3` with its hash in `source/meta.json`. A WAV download was requested and did not arrive. The take runs at about 111 BPM, while the style prompt asked for 78, and Suno sang the written lyrics almost word for word.
@@ -89,12 +87,19 @@ From `video/` the song renders with the existing environment.
 ```powershell
 .venv\Scripts\python tools\prepare_local.py super-intelligence --language en
 .venv\Scripts\python tools\render.py super-intelligence --module --workers 2 --phone
+.venv\Scripts\python tools\super-intelligence\repeat_check.py
+node --input-type=module -e "import { TL } from './super-intelligence/timeline.js'; import fs from 'node:fs'; fs.writeFileSync('super-intelligence/cues.json', JSON.stringify(TL.lines.map(l => [l.t, l.text])) + '\n');"
+.venv\Scripts\python tools\build_album.py
 ```
 
 The scene is an ES module that decodes its images before the first frame and draws from one native-resolution raster copy per image, so it renders with `--module`. On 2026-11-14 the syntax check passed, and a repeatability check over thirty times across the song, including the first use of every kind of image, returned identical frames in repeated order and in a fresh page. Stills from every section were inspected as contact sheets and two frames at larger size. Nobody has listened to the take against the picture, so perceptual sync is unverified. The export checks are recorded in the journal.
 
-The album builder takes its line cues for the page from the raw forced alignment. The highlighted line on the album page can therefore be wrong in the bridge, where the alignment failed, while the video shows the corrected times.
+The album builder took its line cues for the page from the raw forced alignment, which ran wrong in the bridge. It now reads `cues.json` beside the scene where a song provides one. The file is written from `timeline.js` and has to be written again whenever the timeline changes.
 
-## Album entry and publication boundary
+## Album entry and publication
 
-`video/songs.json` carries the entry with a proposed context note, which names the arrived superintelligence as fiction, and `making.txt` holds the paragraph for the page. The teletext headline about a computer beating a chess champion rests on IBM's account of Deep Blue's 1997 match, which the entry lists as its source. The commits stay local. The release upload of the web encode and the push that publishes the page are the operator's.
+`video/songs.json` carries the entry with a context note that names the arrived superintelligence as fiction, and `making.txt` holds the paragraph for the page. The note and three wordings in the video, the end credit, the prompt and the greeting of the interface, are the agent's and wait for the operator's word. The entry lists two sources that were read, IBM's account of Deep Blue for the year of the match and CERN's restored first website for the phrase quoted on the web panel.
+
+The web encode is an asset of the release `videos`, and the song is on the album page. Under `video/tools/super-intelligence/` lie the Commons search, the fetch pattern for images with their licence record, the check of the licence templates on the file pages, the frame repeatability check and the album page check.
+
+The public site also serves this document and the rest of `knowledge/`, because GitHub Pages still builds in legacy mode. The filtering workflow takes effect once the Pages source is set to GitHub Actions.

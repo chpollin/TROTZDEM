@@ -15,12 +15,10 @@
 import { TL, SCENE_END, SCENE_TITLE } from "./timeline.js";
 export { SCENE_END, SCENE_TITLE };
 const W = 1920, H = 1080;
-const SCR = { x: 380, y: 50, w: 1160, h: 870 };   // picture tube, 4:3
-const PW = 960, PH = 720;                          // programme coordinates
+const SCR = { x: 380, y: 50, w: 1160, h: 870 };   // the 4:3 tube of the 1990s; the mark keeps its place when the device changes
+const PW = 960, PH = 720;                          // picture coordinates of the tube; wider screens keep PH
 const MARK = { x: SCR.x + SCR.w * 0.73, y: SCR.y + SCR.h * 0.34, s: 26 };
 const C = { room: "#050507", set: "#17171b", edge: "#2b2b32", ink: "#f1ece0", osd: "#39ff6a" };
-const GLOW = { cartoon: "#5ab9ee", music: "#4a3fb0", pet: "#e86aa8", sitcom: "#e0b070", game: "#8bac0f",
-  rave: "#d030c0", text: "#3050d0", saver: "#303860", card: "#c0c0c0", snow: "#808080" };
 
 function mulberry32(a) {
   return () => {
@@ -35,7 +33,6 @@ const lerp = (a, b, k) => a + (b - a) * k;
 const smooth = k => { k = clamp(k); return k * k * (3 - 2 * k); };
 const outCubic = k => 1 - Math.pow(1 - clamp(k), 3);
 const span = (t, a, b) => clamp((t - a) / (b - a));
-const tri = (x, m) => { const k = x % (2 * m); return k < m ? k : 2 * m - k; };
 
 function sprite(c, rows, x, y, px, color) {
   c.fillStyle = color;
@@ -45,7 +42,7 @@ function sprite(c, rows, x, y, px, color) {
 }
 function mono(c, size, bold = true) { c.font = `${bold ? 700 : 400} ${size}px "Space Mono"`; }
 
-// ---------------------------------------------------------------- channels
+// ---------------------------------------------------------------- drawn pictures of the tube
 
 function snow(c, t) {
   const r = mulberry32(Math.floor(t * 30) + 7);
@@ -297,7 +294,7 @@ function powerAt(t) {
 
 // ---------------------------------------------------------------- the device ages
 
-const CRT = { x: 380, y: 50, w: 1160, h: 870 };     // 4:3 tube, 1990s
+const CRT = SCR;                                    // 4:3 tube, 1990s
 const FLAT = { x: 210, y: 66, w: 1500, h: 844 };    // 16:9 panel, from 2000
 const FULL = { x: 0, y: 0, w: W, h: H };            // no device at all, from 2026
 const flatAt = t => smooth(span(t, S.pre1 - 0.9, S.pre1 + 0.5));

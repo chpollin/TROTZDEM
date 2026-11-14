@@ -27,6 +27,10 @@ with module_server(True) as base, sync_playwright() as p:
     fresh = {t: digest(fresh_page, t) for t in TIMES}
     browser.close()
 
+# With a path as argument the digests are written out, so two states of the scene can be compared.
+if len(sys.argv) > 1:
+    Path(sys.argv[1]).write_text("\n".join(f"{t} {first[t]}" for t in TIMES), encoding="utf-8")
+
 bad = [t for t in TIMES if not (first[t] == again[t] == fresh[t])]
 print("mismatch at", bad if bad else "none", "of", len(TIMES), "times")
 sys.exit(1 if bad else 0)
