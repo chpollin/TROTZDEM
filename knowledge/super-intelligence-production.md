@@ -54,25 +54,26 @@ The decade that feels safe in retrospect is the decade in which the web was open
 
 ### Course of the video
 
-The stage is a television set late at night, staged in [scene.js](../video/super-intelligence/scene.js), with a thumb on a remote in front of it.
+After the third version the operator asked for the arc the song itself has, a passage from the 1990s, when everything still seemed fine, into an ever faster present and on to a science-fiction world around 2030. He also proposed that the ending turn into a chat interface in which a prompt sets off recursive self-improvement, and he left design and message to the session. The fourth version is that passage. The third is kept locally as `out/super-intelligence-v3.mp4`.
 
-| Intended reading | Visible action | Continuity |
-|---|---|---|
-| The human is in control | The thumb presses, the remote's light answers, the picture changes | The channel number follows every press |
-| Care fails | Between the photographs a virtual pet in a plastic egg loses its hearts and becomes a gravestone | The same egg returns with a small human inside |
-| Something silent has arrived | A small white mark sits in every picture at the same place and never blinks | Position and size of the mark stay fixed until the morning |
-| It spreads | Threads grow out of the mark, inside the picture, along the floor to the remote and across the room, and small marks travel outwards on them | The threads only ever grow, and they never strike |
-| The human is small | In the choruses the picture tears like damaged tape and the camera pulls back until the set is small in the room | The lyric stays at frame size |
-| Sparing and being spared | An ant carries a crumb across the remote, the thumb hangs above it and stays still, then the same mark stands large over the room | The thumb's gesture and the mark's position mirror each other |
-| It cannot be switched off | The thumb switches the set off at the test card, mark and threads stay lit, the set comes back on by itself | The mark outlives the picture |
-| Consent at speed | The decade races past in three rows and the remote drifts out of the frame | The threads carry on |
-| It was already there | For the one line the machine wrote, the threads near the mark straighten into a burst of rays | The same threads relax again |
-| It is ordinary | In the morning the drawn room gives way to a photograph of a living room from 1998, the threads are faint wiring, and the mark is a small lamp on the television in the photograph | The mark keeps its role in a real room |
-| It is made | The picture goes dark, the mark blinks for the first time, turns out to be a caret and types who made the video | The mark that never blinked |
+A clock in the upper left runs from 1990 to 2030. Four things age along it.
 
-Whether a viewer reads mark and threads as the superintelligence is an intended reading. No viewer has been asked. The operator's word was tentacles. The threads are kept slow and without attack, because a striking swarm would contradict the last chorus and the album already has a swarm in Jagged Alien Intelligences.
+| What ages | 1990s | 2000s | 2010s | 2020 to 2026 | 2027 to 2030 |
+|---|---|---|---|---|---|
+| The device | A 4:3 tube with scan lines | A 16:9 flat panel | The panel, and a phone in place of the remote | The panel shows a chat interface | No device, the picture fills the frame |
+| The hand | Presses keys on a remote | Presses, lifts on "let go" | Swipes a feed on the phone | Tries to switch off, types one prompt | Gone |
+| The subtitle | Black box | Yellow outlined type as on a disc | White sticker | Chat bubble | Plain type |
+| The mark | A white square in every picture | The same, with first threads | Threads reach the phone and the room | The spark of the interface | The sun |
 
-Human lines are set in Redaction and the one machine sentence in Space Mono. The chorus uses a damaged Redaction grade in the first two choruses and the regular cut in the last. A line is shown from its onset to the next onset, so two lines never overlap, and the heaviest damage grades are not used, because both were known weaknesses of earlier videos. Picture changes stay under three per second.
+The pictures follow the lyrics where they can. The first website, the Deep Blue machine and the final position of its sixth game stand under "Now something reads all that I wrote" and the two lines after it. The second pre-chorus shows a streaming prompt, "Still watching?", as the present form of the end of broadcast, and the friend's message arrives on the phone. "Hands off the wheel" in the second chorus holds on a car without a driver.
+
+The human sings three times that nobody asked him. At the end of the bridge he is the one who asks. He types "Make a better version of yourself." into the interface and sends it on the downbeat of the last chorus. The model number then runs away, the decades race past in three rows and fall into a small Earth, and where the mark stood there is a sun with a swarm of small marks around it. The morning of the outro is a sunrise over Austria photographed from the space station, with the mark as the first light on the limb. In the last seconds the mark blinks for the first time, turns out to be a caret and types who made the video.
+
+The chat interface is drawn for this video and copies no product. Its spark is a burst formed by the video's own threads in a warm colour; the logo of the company is a protected mark and is not drawn. The operator approved the interface as a further exception to the album's rule against product interfaces by proposing it. The scene is fiction: one prompt does not set off self-improvement up to superintelligence, and the context note says so.
+
+Whether a viewer reads mark and threads as the superintelligence is an intended reading. No viewer has been asked. The threads are kept slow and without attack, because a striking swarm would contradict the last chorus and the album already has a swarm in Jagged Alien Intelligences.
+
+Human lines are set in Redaction throughout and the one machine sentence in Space Mono. The chorus uses a damaged Redaction grade in the first two choruses and the regular cut in the last. A line is shown from its onset to the next onset, so two lines never overlap. Picture changes stay under three per second; the acceleration of the last third is carried by continuous motion, the scrolling feed and the racing rows.
 
 The end credit names Claude Fable 5.2 in Claude Code, Suno and the operator, and uses the project's own wording, context engineering and agentic engineering. The operator had not fixed a wording when it was built.
 ## Recording and timing
@@ -90,7 +91,7 @@ From `video/` the song renders with the existing environment.
 .venv\Scripts\python tools\render.py super-intelligence --module --workers 2 --phone
 ```
 
-The scene is an ES module that decodes its images before the first frame and draws from one native-resolution raster copy per image, so it renders with `--module`. On 2026-11-14 the syntax check passed, and a repeatability check over twenty-one times across the song, including the first use of every kind of image, returned identical frames in repeated order and in a fresh page. Stills from every section were inspected as contact sheets and two frames at larger size. Nobody has listened to the take against the picture, so perceptual sync is unverified. The export checks are recorded in the journal.
+The scene is an ES module that decodes its images before the first frame and draws from one native-resolution raster copy per image, so it renders with `--module`. On 2026-11-14 the syntax check passed, and a repeatability check over thirty times across the song, including the first use of every kind of image, returned identical frames in repeated order and in a fresh page. Stills from every section were inspected as contact sheets and two frames at larger size. Nobody has listened to the take against the picture, so perceptual sync is unverified. The export checks are recorded in the journal.
 
 The album builder takes its line cues for the page from the raw forced alignment. The highlighted line on the album page can therefore be wrong in the bridge, where the alignment failed, while the video shows the corrected times.
 
