@@ -42,7 +42,7 @@ The chosen take does not follow the prompt in tempo. The prompt asked for 78 BPM
 
 ## Treatment
 
-The video is in its fourth version. The operator first asked for a fast montage with scenes from existing 1990s programmes. Those are protected works, so a first video drew invented channels in code. He found it repetitive and asked in three further rounds for real material, a swarm that slowly takes control, a more professional finish, a hint at the spark of a chat interface, and finally for the arc described below. The earlier versions are kept locally as `out/super-intelligence-v1.mp4` to `-v3.mp4`, and the journal entry of 2026-11-14 tells how each followed from his feedback.
+The video is in its fourth version. The operator first asked for a fast montage with scenes from existing 1990s programmes. Those are protected works, so a first video drew invented channels in code. He found it repetitive and asked in three further rounds for real material, a swarm that slowly takes control, a more professional finish, a hint at the spark of a chat interface, and finally for the arc described below. The journal entry of 2026-11-14 tells how each version followed from his feedback. The renders of the earlier versions were deleted on his instruction; their scenes are in the Git history.
 
 Three exceptions to album rules hold for this song by the operator's decision of 2026-11-14. The video shows real brands and objects in its photographs, it shows a chat interface, and it closes with an end credit.
 ### Material
