@@ -19,11 +19,10 @@
 // shown; these three are listening items.
 // Tempo: 111 BPM on every 16 s window of the instrumental stem except one near the
 // end, first beat 0.46 s. The style prompt asked for 78.
-const SCENE_TITLE = "Super Intelligence";
-const BEAT = 60 / 111;
-const CHANNELS = ["cartoon", "music", "pet", "sitcom", "game", "rave", "text", "saver"];
+export const SCENE_TITLE = "Super Intelligence";
+export const BEAT = 60 / 111;
 
-const TL = {
+export const TL = {
   bpm: 111,
   on: 0.5,
   sec: { v1a: 11.84, v1b: 29.12, pre1: 44.90, ch1: 52.80, v2a: 81.50, v2b: 99.10, pre2: 107.95,
@@ -79,4 +78,4 @@ const TL = {
   haha: [],        // see the note above
   whisper: 9999,   // see the note above
 };
-const SCENE_END = 226.0;
+export const SCENE_END = 226.0;

@@ -1,15 +1,18 @@
-// Super Intelligence. Every time comes from timeline.js; the section logic starts
-// at "song structure" below and adds the choruses, the ant, the bridge and the
-// morning to the course described here. Stage: a brand-free television set late at
-// night. A hand zaps through invented 1990s channels (cartoon, music channel,
-// virtual pet, sitcom, handheld game, rave, teletext, screensaver). From the
-// second round on a small white mark sits in every picture at the same place and
-// never blinks. Then the set zaps by itself, faster than a hand could, and the
-// thumb leaves the remote; the cuts blur into a calm light. The human switches
-// the set off, the mark stays lit, and the set comes back on by itself with the
-// virtual pet reversed: the creature in the egg is now a small human that beeps.
-// All channels are drawn here and quote no existing programme.
+// Super Intelligence. Stage: a television set late at night. A hand zaps through
+// the 1990s as they were: photographs and documents of the decade, each with its
+// licence record in source-manifest.json, and between them a virtual pet in a
+// plastic egg, drawn here. From the second half of the first verse a small white
+// mark sits in every picture and never blinks. Threads grow out of it, first
+// inside the picture, then along the floor to the remote and across the room,
+// and small marks travel along them. The human switches the set off, the mark
+// and its threads stay lit, and the set comes back on by itself. In the morning
+// the threads are wiring and the mark is the standby light. The last seconds
+// show the picture as what it is, a program in an editor, with its makers.
+// Real material and the end credit are exceptions the operator approved for this
+// song on 2026-11-14. Every time comes from timeline.js.
 
+import { TL, SCENE_END, SCENE_TITLE } from "./timeline.js";
+export { SCENE_END, SCENE_TITLE };
 const W = 1920, H = 1080;
 const SCR = { x: 380, y: 50, w: 1160, h: 870 };   // picture tube, 4:3
 const PW = 960, PH = 720;                          // programme coordinates
@@ -33,12 +36,6 @@ const outCubic = k => 1 - Math.pow(1 - clamp(k), 3);
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const tri = (x, m) => { const k = x % (2 * m); return k < m ? k : 2 * m - k; };
 
-function cutAt(t) {
-  let i = -1;
-  for (let k = 0; k < CUTS.length; k++) { if (CUTS[k].t <= t) i = k; else break; }
-  return i;
-}
-
 function sprite(c, rows, x, y, px, color) {
   c.fillStyle = color;
   rows.forEach((row, j) => {
@@ -57,73 +54,6 @@ function snow(c, t) {
     c.fillStyle = `rgb(${v},${v},${v})`;
     c.fillRect(r() * PW, r() * PH, 4 + r() * 8, 3);
   }
-}
-
-function cloud(c, x, y, k) {
-  c.fillStyle = "#ffffff"; c.strokeStyle = "#141414"; c.lineWidth = 6;
-  c.beginPath();
-  c.arc(x, y, 38 * k, Math.PI * 0.5, Math.PI * 1.5);
-  c.arc(x + 45 * k, y - 26 * k, 44 * k, Math.PI, 0);
-  c.arc(x + 100 * k, y, 38 * k, Math.PI * 1.5, Math.PI * 0.5);
-  c.closePath(); c.fill(); c.stroke();
-}
-function blobKid(c, x, y, body, head, lying) {
-  c.save(); c.translate(x, y); if (lying) c.rotate(-Math.PI / 2 + 0.15);
-  c.lineWidth = 6; c.strokeStyle = "#141414";
-  c.fillStyle = body; c.beginPath(); c.roundRect(-36, -20, 72, 110, 22); c.fill(); c.stroke();
-  c.fillStyle = head; c.beginPath(); c.arc(0, -62, 46, 0, Math.PI * 2); c.fill(); c.stroke();
-  c.fillStyle = "#fff";
-  for (const ex of [-17, 17]) { c.beginPath(); c.arc(ex, -70, 12, 0, Math.PI * 2); c.fill(); c.stroke(); }
-  c.fillStyle = "#141414";
-  for (const ex of [-14, 20]) { c.beginPath(); c.arc(ex, -69, 4, 0, Math.PI * 2); c.fill(); }
-  c.restore();
-}
-function progCartoon(c, t) {
-  c.fillStyle = "#5ab9ee"; c.fillRect(0, 0, PW, PH);
-  for (let i = 0; i < 4; i++) cloud(c, ((i * 310 + t * 22) % (PW + 300)) - 150, 90 + (i % 2) * 70, 1 + (i % 3) * 0.2);
-  c.strokeStyle = "#141414"; c.lineWidth = 6;
-  c.fillStyle = "#f08a4b"; c.beginPath(); c.rect(90, 330, 300, 190); c.fill(); c.stroke();
-  c.fillStyle = "#b9482f"; c.beginPath(); c.moveTo(70, 330); c.lineTo(240, 250); c.lineTo(410, 330); c.closePath(); c.fill(); c.stroke();
-  c.fillStyle = "#fff6c8";
-  for (const wx of [120, 210, 300]) { c.beginPath(); c.rect(wx, 370, 54, 60); c.fill(); c.stroke(); }
-  c.fillStyle = "#63c26a"; c.beginPath(); c.moveTo(-10, 560); c.quadraticCurveTo(480, 450, 970, 560);
-  c.lineTo(970, 730); c.lineTo(-10, 730); c.closePath(); c.fill(); c.stroke();
-  blobKid(c, 330, 610, "#f2d23a", "#f6b8a0", true);
-  const bob = Math.abs(Math.sin(t * 6)) * 10;
-  blobKid(c, 620, 520 - bob, "#57d6b3", "#c9a0ff", false);
-  c.lineWidth = 14; c.lineCap = "round"; c.beginPath(); c.moveTo(590, 520 - bob); c.lineTo(470, 560); c.stroke();
-  c.lineWidth = 6;
-  const k = 1 + Math.abs(Math.sin(t * 6)) * 0.08;
-  c.save(); c.translate(770, 330); c.scale(k, k);
-  c.fillStyle = "#fff"; c.beginPath(); c.ellipse(0, 0, 150, 78, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-  c.beginPath(); c.moveTo(-80, 60); c.lineTo(-120, 120); c.lineTo(-40, 72); c.closePath(); c.fill(); c.stroke();
-  c.fillStyle = "#141414"; mono(c, 70); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("HA HA", 0, 4);
-  c.restore();
-}
-
-function progMusic(c, t) {
-  const g = c.createLinearGradient(0, 0, 0, PH);
-  g.addColorStop(0, "#1b1560"); g.addColorStop(1, "#6a2aa0");
-  c.fillStyle = g; c.fillRect(0, 0, PW, PH);
-  for (let i = 0; i < 5; i++) {
-    const a = Math.sin(t * 0.7 + i * 1.3) * 0.5, x0 = 160 + i * 160;
-    c.fillStyle = `rgba(200,220,255,${0.10 + (i % 2) * 0.05})`;
-    c.beginPath(); c.moveTo(x0, 0); c.lineTo(x0 + Math.sin(a) * 700 - 90, PH); c.lineTo(x0 + Math.sin(a) * 700 + 90, PH); c.closePath(); c.fill();
-  }
-  c.fillStyle = "#07061a";
-  c.beginPath(); c.arc(480, 320 + Math.sin(t * 1.6) * 6, 74, 0, Math.PI * 2); c.fill();
-  c.beginPath(); c.ellipse(480, 560, 200, 150, 0, Math.PI, 0); c.fill();
-  c.fillRect(560, 300, 8, 300); c.beginPath(); c.arc(548, 300, 20, 0, Math.PI * 2); c.fill();
-  const r = mulberry32(Math.floor(t * 30) + 91);
-  c.fillStyle = "rgba(255,255,255,0.14)";
-  for (let i = 0; i < 260; i++) c.fillRect(r() * PW, r() * PH, 2, 2);
-  c.fillStyle = "#000"; c.fillRect(0, 0, PW, 84); c.fillRect(0, PH - 84, PW, 84);
-  c.textAlign = "left"; c.textBaseline = "alphabetic";
-  c.fillStyle = "#fff"; c.shadowColor = "#000"; c.shadowBlur = 6;
-  mono(c, 30); c.fillText("SUPER INTELLIGENCE", 60, 540);
-  mono(c, 24, false); c.fillText("TROTZDEM", 60, 574); c.fillText("NIGHT ROTATION", 60, 604);
-  c.shadowBlur = 0;
-  mono(c, 26); c.textAlign = "right"; c.fillText("CH 2 MUSIC", PW - 50, 130);
 }
 
 const PET = ["...######...", "..########..", ".##########.", ".##.####.##.", ".##########.", ".####..####.",
@@ -178,126 +108,74 @@ function progPet(c, t, mode, hearts, lt) {
   for (const bx of [394, 480, 566]) { c.fillStyle = "#ffe14a"; c.beginPath(); c.arc(bx, 572, 24, 0, Math.PI * 2); c.fill(); c.stroke(); }
 }
 
-function progSitcom(c, t) {
-  c.fillStyle = "#e8c9a0"; c.fillRect(0, 0, PW, 500);
-  c.fillStyle = "#9a6b4a"; c.fillRect(0, 500, PW, 220);
-  c.fillStyle = "#16204a"; c.fillRect(640, 140, 220, 200);
-  c.fillStyle = "#f4f0d0"; c.beginPath(); c.arc(800, 200, 26, 0, Math.PI * 2); c.fill();
-  c.strokeStyle = "#6e4a30"; c.lineWidth = 12; c.strokeRect(640, 140, 220, 200);
-  c.fillStyle = "#6e4a30"; c.fillRect(140, 250, 10, 250);
-  c.fillStyle = "#ffd98a"; c.beginPath(); c.moveTo(100, 250); c.lineTo(190, 250); c.lineTo(170, 180); c.lineTo(120, 180); c.closePath(); c.fill();
-  c.fillStyle = "#3f8f6a"; c.beginPath(); c.roundRect(250, 380, 460, 190, 40); c.fill();
-  c.fillStyle = "#357a5a"; c.beginPath(); c.roundRect(230, 440, 70, 140, 26); c.fill();
-  c.beginPath(); c.roundRect(660, 440, 70, 140, 26); c.fill();
-  [[390, "#d05050", "#f1c7a8"], [560, "#4a6ad0", "#b98a6a"]].forEach(([x, body, head], i) => {
-    const b = Math.abs(Math.sin(t * 9 + i * 1.7)) * 9;
-    c.fillStyle = body; c.beginPath(); c.roundRect(x - 50, 400 - b, 100, 130, 30); c.fill();
-    c.fillStyle = head; c.beginPath(); c.arc(x, 350 - b, 44, 0, Math.PI * 2); c.fill();
-    c.fillStyle = "#2a1a14"; c.beginPath(); c.arc(x, 364 - b, 18, 0, Math.PI); c.fill();
-  });
-  const lit = Math.floor(t * 2) % 2 === 0;
-  c.fillStyle = "#181818"; c.beginPath(); c.roundRect(350, 40, 260, 86, 12); c.fill();
-  c.fillStyle = lit ? "#ffb52a" : "#5a4416"; mono(c, 50); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("LAUGH", 480, 86);
-  c.fillStyle = "rgba(0,0,0,0.78)"; c.fillRect(250, 630, 460, 54);
-  c.fillStyle = "#fff"; mono(c, 28, false); c.fillText("[audience] ha ha ha", 480, 658);
+// ---------------------------------------------------------------- real material
+
+// Photographs and documents of the 1990s, each with its licence record in
+// source-manifest.json. The year in a caption is the date of the image record,
+// or for Deep Blue the year of the match.
+const FILES = { livingroom: "livingroom.jpg", loveparade: "loveparade.jpg", comet: "comet.jpg", gameboy: "gameboy.png",
+  phone: "phone.jpg", mars: "mars.jpg", deepblue: "deepblue.jpg", board: "board.png", pillars: "pillars.jpg", testcard: "testcard.png" };
+const ITEMS = {
+  livingroom: { year: "1998", cap: "A LIVING ROOM, NEW ORLEANS", glow: "#b08a60" },
+  loveparade: { year: "1998", cap: "LOVE PARADE, BERLIN", glow: "#7f9fd0" },
+  comet: { year: "1997", cap: "COMET HALE-BOPP", glow: "#3858b0" },
+  gameboy: { year: "1989", cap: "GAME BOY", glow: "#8bac0f", contain: true, bg: "#0c0c10" },
+  phone: { year: "", cap: "NOKIA 3210", glow: "#b8b8b8", contain: true, bg: "#f4f4f4" },
+  mars: { year: "1997", cap: "SOJOURNER ON MARS", glow: "#c06a48" },
+  deepblue: { year: "1997", cap: "DEEP BLUE", glow: "#607090" },
+  board: { year: "1997", cap: "DEEP BLUE V KASPAROV, GAME 6", glow: "#c89858", contain: true, bg: "#1a1410" },
+  pillars: { year: "1995", cap: "EAGLE NEBULA, HUBBLE", glow: "#3a8a70" },
+  testcard: { year: "", cap: "END OF BROADCAST", glow: "#909090", contain: true, bg: "#000" },
+  web: { year: "", cap: "THE FIRST WEBSITE, CERN", glow: "#2fae5a" },
+};
+const IMG = {};
+export async function prepareScene() {
+  await Promise.all(Object.entries(FILES).map(async ([key, file]) => {
+    const img = new Image();
+    img.src = new URL(`./assets/${file}`, import.meta.url).href;
+    await img.decode();
+    // One native-resolution raster copy per image, so every frame draws from the same decoded pixels.
+    const c = document.createElement("canvas");
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext("2d").drawImage(img, 0, 0);
+    IMG[key] = c;
+  }));
 }
 
-const RUNNER = [".####...", ".####...", "..##....", ".#####..", "#.##..#.", "..##....", ".#..#...", "#....#.."];
-function progGame(c, t) {
-  const P = ["#0f380f", "#306230", "#8bac0f", "#9bbc0f"];
-  c.fillStyle = P[3]; c.fillRect(0, 0, PW, PH);
-  c.fillStyle = P[2];
-  for (let i = 0; i < 4; i++) { const x = ((i * 330 - t * 40) % 1320 + 1320) % 1320 - 180; c.beginPath(); c.arc(x, 560, 170, Math.PI, 0); c.fill(); }
-  const off = (t * 170) % 60;
-  for (let i = -1; i < 18; i++) {
-    c.fillStyle = P[1]; c.fillRect(i * 60 - off, 560, 60, 160);
-    c.fillStyle = P[0]; c.fillRect(i * 60 - off, 560, 60, 10); c.fillRect(i * 60 - off, 560, 6, 160);
-  }
-  for (let i = 0; i < 3; i++) {
-    const x = ((i * 420 - t * 170) % 1260 + 1260) % 1260 - 120;
-    c.fillStyle = P[0]; c.fillRect(x, 500, 60, 60); c.fillStyle = P[2]; c.fillRect(x + 12, 512, 36, 36);
-  }
-  sprite(c, RUNNER, 250, 480 - Math.abs(Math.sin(t * 4.2)) * 130, 10, P[0]);
-  c.fillStyle = P[0]; mono(c, 40); c.textAlign = "left"; c.textBaseline = "top";
-  c.fillText("SCORE " + String(Math.floor(t * 37)).padStart(6, "0"), 40, 36);
+function lowerThird(c, item) {
+  mono(c, 30); c.textAlign = "left"; c.textBaseline = "middle";
+  const wy = item.year ? c.measureText(item.year).width + 36 : 0, wc = c.measureText(item.cap).width + 36;
+  c.fillStyle = "#f1ece0"; if (wy) c.fillRect(40, 584, wy, 50);
+  c.fillStyle = "rgba(0,0,0,0.86)"; c.fillRect(40 + wy, 584, wc, 50);
+  c.fillStyle = "#101010"; if (wy) c.fillText(item.year, 58, 610);
+  c.fillStyle = "#f1ece0"; c.fillText(item.cap, 58 + wy, 610);
 }
-
-// No strobe: the light moves smoothly, so the channel adds no flashing of its own.
-function progRave(c, t) {
-  c.fillStyle = "#06040c"; c.fillRect(0, 0, PW, PH);
-  for (let i = 0; i < 10; i++) {
-    const r = (t * 140 + i * 70) % 700;
-    c.strokeStyle = `hsla(${(i * 40 + t * 60) % 360},90%,60%,${1 - r / 700})`; c.lineWidth = 12;
-    c.beginPath(); c.arc(480, 330, r, 0, Math.PI * 2); c.stroke();
+// lt: seconds since this item came up, drives a slow push-in
+function drawItem(c, key, t, lt = 0, bare = false) {
+  const item = ITEMS[key];
+  if (key === "web") {
+    c.fillStyle = "#020a04"; c.fillRect(0, 0, PW, PH);
+    c.fillStyle = "#39ff6a"; c.textAlign = "left"; c.textBaseline = "top";
+    mono(c, 44); c.fillText("World Wide Web", 60, 70);
+    mono(c, 30, false);
+    ["The WorldWideWeb (W3) is a wide-area", "hypermedia information retrieval", "initiative ..."].forEach((s, i) => c.fillText(s, 60, 170 + i * 46));
+    c.fillStyle = "#1f8f48"; ["[1] What's out there?", "[2] Help", "[3] Software Products", "[4] People"].forEach((s, i) => c.fillText(s, 60, 340 + i * 44));
+    if (Math.floor(t * 2) % 2) { c.fillStyle = "#39ff6a"; c.fillRect(60, 530, 18, 30); }
+  } else {
+    const img = IMG[key], k = 1 + 0.07 * Math.min(lt / 5, 1);
+    c.fillStyle = item.bg || "#000"; c.fillRect(0, 0, PW, PH);
+    const fit = item.contain ? Math.min(PW / img.width, (PH - 40) / img.height) : Math.max(PW / img.width, PH / img.height);
+    const w = img.width * fit * k, h = img.height * fit * k;
+    c.drawImage(img, (PW - w) / 2, (PH - h) / 2, w, h);
   }
-  c.strokeStyle = "rgba(90,255,140,0.55)"; c.lineWidth = 4;
-  for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(480, 0); c.lineTo(480 + Math.sin(t * 1.3 + i) * 520, PH); c.stroke(); }
-  const g = c.createLinearGradient(0, 480, 0, PH);
-  g.addColorStop(0, "rgba(208,48,192,0)"); g.addColorStop(1, "rgba(208,48,192,0.7)");
-  c.fillStyle = g; c.fillRect(0, 480, PW, 240);
-  c.fillStyle = "#06040c"; c.strokeStyle = "#06040c"; c.lineWidth = 16; c.lineCap = "round";
-  for (let i = 0; i < 9; i++) {
-    const x = 60 + i * 105, y = 610 - Math.abs(Math.sin(t * Math.PI / BEAT + i * 0.9)) * 22;
-    c.beginPath(); c.arc(x, y - 70, 30, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.roundRect(x - 34, y - 44, 68, 200, 22); c.fill();
-    c.beginPath(); c.moveTo(x - 26, y - 30); c.lineTo(x - 52, y - 130); c.moveTo(x + 26, y - 30); c.lineTo(x + 52, y - 130); c.stroke();
-  }
-}
-
-function progText(c, t) {
-  c.fillStyle = "#000"; c.fillRect(0, 0, PW, PH);
-  c.translate(0, 64);   // keeps the page header clear of the channel number
-  mono(c, 34); c.textBaseline = "top"; c.textAlign = "left";
-  const sec = String(Math.floor(t) % 60).padStart(2, "0");
-  c.fillStyle = "#1030d0"; c.fillRect(40, 40, 880, 50);
-  c.fillStyle = "#fff"; c.fillText("P100", 52, 44);
-  c.fillStyle = "#ffe14a"; c.fillText("NIGHTTEXT", 190, 44);
-  c.fillStyle = "#fff"; c.textAlign = "right"; c.fillText("23:57:" + sec, 908, 44); c.textAlign = "left";
-  c.fillStyle = "#ffe14a"; mono(c, 60); c.fillText("HEADLINES", 40, 124);
-  mono(c, 34);
-  const rows = [["#40e0e0", "COMPUTER BEATS CHESS CHAMPION", "112"], ["#fff", "WEATHER  CLEAR NIGHT", "150"],
-    ["#fff", "TV TONIGHT", "300"], ["#50e060", "END OF BROADCAST 01:30", "301"], ["#fff", "INDEX", "199"]];
-  rows.forEach(([col, s, p], i) => {
-    c.fillStyle = col; c.fillText(s, 40, 224 + i * 58);
-    c.textAlign = "right"; c.fillText(p, 908, 224 + i * 58); c.textAlign = "left";
-  });
-  [["#e03030", "News"], ["#30c040", "Sport"], ["#e0d030", "TV"], ["#30c0d0", "Index"]].forEach(([col, s], i) => {
-    c.fillStyle = col; c.fillRect(40 + i * 222, 560, 210, 50);
-    c.fillStyle = "#000"; c.fillText(s, 52 + i * 222, 564);
-  });
-  c.translate(0, -64);
-}
-
-const STARS = (() => { const r = mulberry32(64), out = []; for (let i = 0; i < 170; i++) out.push({ a: r() * 6.283, z: r() }); return out; })();
-function progSaver(c, t) {
-  c.fillStyle = "#000"; c.fillRect(0, 0, PW, PH);
-  c.fillStyle = "#fff";
-  for (const s of STARS) {
-    const z = (s.z + t * 0.35) % 1, r = z * z * 640, k = 1 + z * 5;
-    c.fillRect(480 + Math.cos(s.a) * r, 360 + Math.sin(s.a) * r, k, k);
-  }
-  const bw = 250, bh = 74, x = tri(t * 130, PW - bw), y = tri(t * 95, PH - bh);
-  const hits = Math.floor(t * 130 / (PW - bw)) + Math.floor(t * 95 / (PH - bh));
-  c.strokeStyle = c.fillStyle = `hsl(${hits * 67 % 360},85%,62%)`; c.lineWidth = 5;
-  c.strokeRect(x, y, bw, bh);
-  mono(c, 36); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("TROTZDEM", x + bw / 2, y + bh / 2 + 2);
-}
-
-function progCard(c) {
-  const bars = ["#e8e8e8", "#e0d030", "#30c0d0", "#30c040", "#c030c0", "#d03030", "#3040d0", "#101010"];
-  bars.forEach((col, i) => { c.fillStyle = col; c.fillRect(i * 120, 0, 120, 520); });
-  for (let i = 0; i < 8; i++) { const v = Math.round(i * 255 / 7); c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(i * 120, 520, 120, 200); }
-  c.strokeStyle = "#fff"; c.lineWidth = 6; c.beginPath(); c.arc(480, 360, 250, 0, Math.PI * 2); c.stroke();
-  c.fillStyle = "#000"; c.fillRect(190, 318, 580, 84);
-  c.fillStyle = "#fff"; mono(c, 44); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("END OF BROADCAST", 480, 362);
+  if (!bare) lowerThird(c, item);
 }
 
 // ---------------------------------------------------------------- song structure
 
 const S = TL.sec;
 const B = 60 / TL.bpm;
-const linesOf = s => TL.lines.filter(l => l.s === s);
-const L = Object.fromEntries(Object.keys(S).map(s => [s, linesOf(s)]));
+const L = Object.fromEntries(Object.keys(S).map(s => [s, TL.lines.filter(l => l.s === s)]));
 const CHORUS = ["ch1", "ch2", "ch3"];
 function secAt(t) {
   let cur = "intro";
@@ -310,60 +188,52 @@ function lineAt(t) {
   let cur = null;
   for (const l of TL.lines) { if (l.t <= t) cur = l; else break; }
   if (!cur) return null;
-  const i = TL.lines.indexOf(cur), next = TL.lines[i + 1];
+  const next = TL.lines[TL.lines.indexOf(cur) + 1];
   const end = Math.min(cur.e || Infinity, next ? next.t : SCENE_END, secEnd(cur.s));
   return t < end ? { ...cur, end } : null;
 }
+const lineIndex = (s, t) => { let i = 0; L[s].forEach((l, k) => { if (t >= l.t) i = k; }); return i; };
 
-const V1_ORDER = ["cartoon", "pet", "music", "pet", "game", "pet", "text", "pet", "sitcom", "pet", "rave", "pet"];
 const INTRO_ZAP = 4.78;           // eighth beat of the grid, after the set has warmed up
-const DIED = L.v1a[3].t;         // "The day that I forgot, it died."
+const INTRO_ORDER = ["livingroom", "gameboy", "loveparade", "phone", "comet", "mars", "livingroom"];
+const V1_ORDER = ["loveparade", "pet", "comet", "pet", "gameboy", "pet", "phone", "pet", "mars", "pet", "livingroom", "pet"];
+const V1B_ITEMS = ["web", "deepblue", "board"];
+const CH_ITEMS = ["comet", "mars", "pillars", "loveparade", "board", "comet"];   // one per chorus line
+const AUTO_ORDER = ["pillars", "board", "mars", "deepblue", "loveparade", "web", "comet", "gameboy", "phone", "livingroom"];
+const DIED = L.v1a[3].t;          // "The day that I forgot, it died."
 const BEEPING = L.v1b[3].t;       // "and I'm the one who's beeping now."
 const OFF = L.pre2[0].t + (L.pre2[1].t - L.pre2[0].t) * 0.62;   // the human switches the set off
 const GLAD = L.ch3[L.ch3.length - 1].t;
-
-function drawProg(c, ch, t, opts = {}) {
-  if (ch === "cartoon") progCartoon(c, t);
-  else if (ch === "music") progMusic(c, t);
-  else if (ch === "sitcom") progSitcom(c, t);
-  else if (ch === "game") progGame(c, t);
-  else if (ch === "rave") progRave(c, t);
-  else if (ch === "text") progText(c, t);
-  else if (ch === "saver") progSaver(c, t);
-  else if (ch === "card") progCard(c);
-  else if (ch === "snow") snow(c, t);
-  else progPet(c, t, opts.mode || "alive", opts.hearts === undefined ? 4 : opts.hearts, opts.lt || 0);
-}
+const REVEAL = 217.0;             // the band returns and the picture turns out to be a program
 
 // What the tube shows at t, as a pure function of the timeline.
 function picture(t) {
   const s = secAt(t);
   if (t < INTRO_ZAP) return { ch: "snow" };
   if (t < S.v1a) {
-    // instrumental intro: the hand is already zapping, the egg has not come up yet
     const k = Math.floor((t - INTRO_ZAP) / (2 * B));
-    return { ch: ["cartoon", "music", "game", "text", "sitcom", "rave"][k % 6], cutT: INTRO_ZAP + k * 2 * B, p: k % 6 + 1, hand: true };
+    return { ch: INTRO_ORDER[k % INTRO_ORDER.length], cutT: INTRO_ZAP + k * 2 * B, p: k + 1, hand: true };
   }
   if (s === "v1a") {
     if (t >= DIED) return { ch: "pet", cutT: DIED, opts: { mode: "dying", hearts: 0, lt: t - DIED } };
-    const k = Math.floor((t - S.v1a) / (2 * B)), cutT = S.v1a + k * 2 * B;
-    return { ch: V1_ORDER[k % V1_ORDER.length], cutT, p: k % 8 + 1,
+    const k = Math.floor((t - S.v1a) / (2 * B));
+    return { ch: V1_ORDER[k % V1_ORDER.length], cutT: S.v1a + k * 2 * B, p: k % 9 + 1,
       opts: { hearts: 4 - Math.floor(span(t, S.v1a, DIED) * 3.99) }, hand: true };
   }
   if (s === "v1b") {
-    if (t >= BEEPING) return { ch: "pet", cutT: BEEPING, opts: { mode: "human", hearts: 0 } };
-    const k = Math.floor((t - S.v1b) / B), cutT = S.v1b + k * B;
-    return { ch: CHANNELS[(k * 3) % 8], cutT, p: (k * 3) % 8 + 1, opts: { hearts: 0 }, hand: true };
+    if (t >= BEEPING) return { ch: "pet", cutT: BEEPING, opts: { mode: "human", hearts: 0 }, hand: true };
+    const i = Math.min(lineIndex("v1b", t), 2);
+    return { ch: V1B_ITEMS[i], cutT: L.v1b[i].t, p: 11 + i, hand: true };
   }
-  if (s === "pre1") return t < L.pre1[1].t ? { ch: "cartoon", cutT: S.pre1, p: 1, hand: true }
-    : { ch: "sitcom", cutT: L.pre1[1].t, p: 4, hand: true };
-  if (s === "ch1" || s === "ch2") {
+  if (s === "pre1") return { ch: "typed", cutT: S.pre1 };
+  if (s === "ch1") { const i = lineIndex("ch1", t); return { ch: CH_ITEMS[i], cutT: i ? L.ch1[i].t : S.ch1, torn: 0.7 }; }
+  if (s === "ch2") {
     // One cut per beat stays under three picture changes per second at this tempo.
-    const step = B, k = Math.floor((t - S[s]) / step);
-    return { ch: CHANNELS[(k * 5 + 2) % 8], cutT: S[s] + k * step, p: 20 + k, auto: s === "ch2", torn: s === "ch1" ? 0.6 : 1, opts: { hearts: 0 } };
+    const k = Math.floor((t - S.ch2) / B);
+    return { ch: AUTO_ORDER[k % AUTO_ORDER.length], cutT: S.ch2 + k * B, p: 100 + k, auto: true, torn: 1, bare: true };
   }
-  if (s === "v2a" || s === "v2b") return { ch: "saver", cutT: S.v2a };
-  if (s === "pre2") return t < OFF + 0.8 ? { ch: "card", cutT: S.pre2 } : null;
+  if (s === "v2a" || s === "v2b") return { ch: "comet", cutT: S.v2a, bare: true };
+  if (s === "pre2") return t < OFF + 0.8 ? { ch: "testcard", cutT: S.pre2 } : null;
   if (s === "brk") return { ch: "pet", cutT: S.brk, opts: { mode: "human", hearts: 0 } };
   if (s === "bridge") return { ch: "light" };
   if (s === "ch3") return { ch: "flight" };
@@ -383,20 +253,33 @@ function tube(t) {
   return null;
 }
 
+// Pre-chorus: the human types "ha ha", then a longer message that is deleted unsent.
+function drawTyped(c, t) {
+  c.fillStyle = "#04060a"; c.fillRect(0, 0, PW, PH);
+  mono(c, 46); c.textAlign = "left"; c.textBaseline = "top"; c.fillStyle = "#f1ece0";
+  const a = L.pre1[0], b = L.pre1[1];
+  const ha = "ha ha".slice(0, Math.round(span(t, a.t + 2.3, a.t + 3.3) * 5));
+  c.fillText("> " + ha, 70, 250);
+  const grow = span(t, a.t + 3.6, b.t + 0.6), shrink = span(t, b.t + 0.9, b.t + 2.0);
+  const n = Math.round(22 * grow * (1 - shrink));
+  c.fillStyle = "#5a6470"; c.fillText("> " + "▒".repeat(n), 70, 330);
+  if (Math.floor(t * 2.5) % 2) { c.fillStyle = "#f1ece0"; c.fillRect(70 + c.measureText("> " + "▒".repeat(n)).width + 6, 330, 22, 50); }
+}
+
 function drawLight(c, t) {
   const g = c.createLinearGradient(0, 0, PW, PH);
   g.addColorStop(0, `hsl(${(250 + t * 9) % 360},45%,62%)`);
   g.addColorStop(1, `hsl(${(310 + t * 9) % 360},50%,70%)`);
   c.fillStyle = g; c.fillRect(0, 0, PW, PH);
 }
-
+const STARS = (() => { const r = mulberry32(64), out = []; for (let i = 0; i < 170; i++) out.push({ a: r() * 6.283, z: r() }); return out; })();
 function drawBridge(c, t) {
   drawLight(c, t);
   // "It found the thing I couldn't find": many drifting points, one of them gets a ring.
   const found = span(t, L.bridge[1].t, L.bridge[1].t + 1.2), bloom = span(t, L.bridge[2].t, L.bridge[2].t + 1.5);
   c.fillStyle = "rgba(255,255,255,0.75)";
   STARS.forEach((s, i) => {
-    const x = (s.z * 977 + i * 53 + t * (6 + (i % 5) * 3)) % PW, y = (i * 131 + s.a * 97) % PH;
+    const x = (s.z * 977 + i * 53 + t * (6 + (i % 5) * 3)) % PW, y = (i * 131 + s.a * 97) % 560;
     c.fillRect(x, y, 4, 4);
     if (i === 41 && found > 0) {
       c.strokeStyle = `rgba(255,255,255,${found})`; c.lineWidth = 4;
@@ -406,20 +289,20 @@ function drawBridge(c, t) {
   if (bloom > 0) { c.fillStyle = `rgba(255,250,235,${0.45 * smooth(bloom)})`; c.fillRect(0, 0, PW, PH); }
 }
 
-// Final chorus: three rows of channels race past in opposite directions. The
+// Final chorus: three rows of the decade race past in opposite directions. The
 // motion is continuous, so the speed carries no flashing.
+const FLIGHT = ["loveparade", "pillars", "mars", "comet", "deepblue", "board", "gameboy", "livingroom", "phone", "web"];
 function drawFlight(c, t) {
   c.fillStyle = "#000"; c.fillRect(0, 0, PW, PH);
   const lt = t - S.ch3, cw = 320, chH = 240;
   for (let row = 0; row < 3; row++) {
-    const dir = row % 2 ? -1 : 1, speed = 520 + row * 170, off = lt * speed * dir;
-    const first = Math.floor(-off / cw) - 1;
+    const dir = row % 2 ? -1 : 1, off = lt * (520 + row * 170) * dir, first = Math.floor(-off / cw) - 1;
     for (let i = first; i < first + 5; i++) {
       const x = i * cw + off;
       if (x > PW || x + cw < 0) continue;
-      c.save(); c.beginPath(); c.rect(x, row * chH, cw, chH); c.clip();
+      c.save(); c.beginPath(); c.rect(x + 3, row * chH + 3, cw - 6, chH - 6); c.clip();
       c.translate(x, row * chH); c.scale(cw / PW, chH / PH);
-      drawProg(c, CHANNELS[((i * 3 + row * 2) % 8 + 8) % 8], t, { hearts: 0, mode: "human" });
+      drawItem(c, FLIGHT[((i * 3 + row * 4) % FLIGHT.length + FLIGHT.length) % FLIGHT.length], t, 0, true);
       c.restore();
     }
   }
@@ -431,11 +314,21 @@ function drawFlight(c, t) {
   }
 }
 
+function drawContent(c, p, t) {
+  const lt = t - (p.cutT || 0);
+  if (p.ch === "snow") snow(c, t);
+  else if (p.ch === "pet") progPet(c, t, p.opts.mode || "alive", p.opts.hearts === undefined ? 4 : p.opts.hearts, p.opts.lt || 0);
+  else if (p.ch === "typed") drawTyped(c, t);
+  else if (p.ch === "light") drawBridge(c, t);
+  else if (p.ch === "flight") drawFlight(c, t);
+  else drawItem(c, p.ch, t, lt, p.bare);
+}
 function glowAt(t) {
   const p = tube(t) && picture(t);
   if (!p) return null;
   if (p.ch === "light" || p.ch === "flight") return t >= GLAD ? "#f0c890" : "#9a7ad0";
-  return GLOW[p.ch] || GLOW.snow;
+  if (p.ch === "pet") return "#e86aa8";
+  return (ITEMS[p.ch] || {}).glow || "#8090b0";
 }
 
 function drawPicture(ctx, t) {
@@ -450,43 +343,89 @@ function drawPicture(ctx, t) {
     ctx.globalAlpha = ga;
     ctx.translate(SCR.x, SCR.y); ctx.scale(SCR.w / PW, SCR.h / PH);
     const lt = t - (p.cutT || 0);
-    if (p.ch === "light") drawBridge(ctx, t);
-    else if (p.ch === "flight") drawFlight(ctx, t);
-    else drawProg(ctx, p.ch, t, p.opts);
+    drawContent(ctx, p, t);
     if (p.torn) {
       // Damaged tape: bands of the same picture slip sideways, ten states per second.
       const r = mulberry32(Math.floor(t * 10) + 311);
       for (let i = 0; i < 6; i++) {
         const y = r() * PH, h = 14 + r() * 70 * p.torn, dx = (r() - 0.5) * 240 * p.torn;
         ctx.save(); ctx.beginPath(); ctx.rect(0, y, PW, h); ctx.clip(); ctx.translate(dx, 0);
-        drawProg(ctx, p.ch, t, p.opts);
+        drawContent(ctx, p, t);
         ctx.restore();
       }
-      ctx.fillStyle = "rgba(0,0,0,0.42)"; ctx.fillRect(0, 0, PW, PH);
+      ctx.fillStyle = "rgba(0,0,0,0.38)"; ctx.fillRect(0, 0, PW, PH);
     }
     if (p.hand && lt < 0.066) { ctx.globalAlpha = 0.8 * ga; snow(ctx, t); ctx.globalAlpha = ga; }
-    ctx.textBaseline = "alphabetic"; ctx.textAlign = "right"; mono(ctx, 44);
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "right"; mono(ctx, 40);
     ctx.lineWidth = 8; ctx.strokeStyle = "#000"; ctx.fillStyle = C.osd;
-    const label = p.auto ? "AUTO P" + String(p.p).padStart(3, "0") : (p.p && lt < 1.1 ? "P " + String(p.p).padStart(2, "0") : "");
-    if (label) { ctx.strokeText(label, PW - 46, 84); ctx.fillText(label, PW - 46, 84); }
+    const label = p.auto ? "AUTO" : (p.p && lt < 1.0 ? "P " + String(p.p).padStart(2, "0") : "");
+    if (label) { ctx.strokeText(label, PW - 46, 80); ctx.fillText(label, PW - 46, 80); }
     ctx.restore();
     ctx.fillStyle = "rgba(0,0,0,0.2)";
     for (let y = SCR.y; y < SCR.y + SCR.h; y += 4) ctx.fillRect(SCR.x, y, SCR.w, 1.5);
   }
-  // whispered last "ha ha": the cartoon bubble alone, faint, on the dark tube
-  const wh = Math.min(span(t, TL.whisper, TL.whisper + 0.15), 1 - span(t, TL.whisper + 0.7, TL.whisper + 1.1));
-  if (wh > 0) haBubble(ctx, SCR.x + SCR.w * 0.5, SCR.y + SCR.h * 0.45, 1.5, 0.3 * wh);
   const v = ctx.createRadialGradient(SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, SCR.h * 0.45, SCR.x + SCR.w / 2, SCR.y + SCR.h / 2, SCR.w * 0.72);
   v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.55)");
   ctx.fillStyle = v; ctx.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
   ctx.restore();
 }
 
-function haBubble(ctx, x, y, k, alpha) {
-  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.scale(k, k);
-  ctx.fillStyle = "#fff"; ctx.strokeStyle = "#141414"; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.ellipse(0, 0, 150, 78, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#141414"; mono(ctx, 70); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("HA HA", 0, 4);
+// ---------------------------------------------------------------- the swarm
+
+// Threads grow out of the mark, first inside the picture, then along the floor to
+// the remote and across the room. Small marks travel along them: the agents. They
+// never strike; they spread, and in the morning they are simply there.
+const REMOTE = { x: 1730, y: 860 };
+const THREADS = (() => {
+  const r = mulberry32(5150), out = [], step = 14;
+  for (let i = 0; i < 18; i++) {
+    const toRemote = i === 0;
+    const base = toRemote ? Math.atan2(REMOTE.y - 240 - MARK.y, REMOTE.x - 40 - MARK.x) : (i / 18) * Math.PI * 2 + r() * 0.3;
+    const f1 = r() * 6.28, f2 = r() * 6.28, l1 = 150 + r() * 170, l2 = 50 + r() * 60, amp = toRemote ? 0.28 : 0.9;
+    const pts = [[MARK.x, MARK.y]];
+    let x = MARK.x, y = MARK.y;
+    for (let s = 0; s < 2600; s += step) {
+      const a = base + amp * Math.sin(s / l1 + f1) + 0.35 * amp * Math.sin(s / l2 + f2);
+      x += Math.cos(a) * step; y += Math.sin(a) * step; pts.push([x, y]);
+    }
+    out.push({ pts, lag: toRemote ? 0 : r() * 0.4, w: 1.6 + r() * 2.2, ph: r() * 6.28 });
+  }
+  return out;
+})();
+const GROW = [[S.v1b + 2, 0], [S.ch1, 110], [S.v2a, 460], [S.v2b, 1050], [S.pre2, 1250], [S.ch2 + 4, 1800], [S.brk, 2100], [S.ch3 + 6, 2600]];
+function threadLen(t) {
+  if (t <= GROW[0][0]) return 0;
+  for (let i = 1; i < GROW.length; i++) {
+    if (t < GROW[i][0]) return lerp(GROW[i - 1][1], GROW[i][1], smooth((t - GROW[i - 1][0]) / (GROW[i][0] - GROW[i - 1][0])));
+  }
+  return GROW[GROW.length - 1][1];
+}
+function drawThreads(ctx, t) {
+  const len = threadLen(t);
+  if (len <= 0) return;
+  const calm = smooth(span(t, S.outro + 0.5, S.outro + 5));        // in the morning they are wiring
+  const speed = t >= S.ch3 && t < S.outro ? 300 : 80;
+  ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+  THREADS.forEach((th, i) => {
+    const mine = len * (1 - th.lag), n = Math.min(th.pts.length - 1, Math.floor(mine / 14));
+    if (n < 2) return;
+    const at = k => {
+      const [x, y] = th.pts[k], sway = Math.sin(t * 0.8 + k * 0.16 + th.ph) * Math.min(k / 5, 1) * 6 * (1 - calm);
+      const [x2, y2] = th.pts[Math.min(k + 1, th.pts.length - 1)], d = Math.hypot(x2 - x, y2 - y) || 1;
+      return [x - (y2 - y) / d * sway, y + (x2 - x) / d * sway];
+    };
+    ctx.strokeStyle = "#ffffff"; ctx.globalAlpha = lerp(0.8, 0.22, calm); ctx.lineWidth = th.w;
+    ctx.shadowColor = "#ffffff"; ctx.shadowBlur = lerp(10, 0, calm);
+    ctx.beginPath();
+    for (let k = 0; k <= n; k++) { const [x, y] = at(k); if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    ctx.stroke();
+    // agents: small copies of the mark moving outwards
+    ctx.shadowBlur = 0; ctx.fillStyle = "#ffffff"; ctx.globalAlpha = lerp(0.95, 0, calm);
+    for (let a = 0; a * 190 < mine; a++) {
+      const s = (t * speed + a * 190 + i * 41) % mine, [x, y] = at(Math.min(n, Math.floor(s / 14)));
+      ctx.fillRect(x - 4, y - 4, 8, 8);
+    }
+  });
   ctx.restore();
 }
 
@@ -527,7 +466,7 @@ function thumbAway(t) {
 }
 function pressAt(t) {
   if (t >= OFF && t < OFF + 0.14) return 1;
-  const p = t < S.ch1 ? picture(t) : null;
+  const p = t < S.pre1 ? picture(t) : null;
   return p && p.hand && t - p.cutT < 0.14 ? 1 : 0;
 }
 // The ant crosses the remote from left to right during the second verse.
@@ -551,7 +490,7 @@ function drawRemote(ctx, t) {
   const press = pressAt(t), away = thumbAway(t), s = secAt(t);
   // "Hands off the wheel": in the final chorus the remote drifts out of the frame.
   const drift = s === "ch3" || s === "outro" ? smooth(span(t, S.ch3, S.ch3 + 5)) : 0;
-  ctx.save(); ctx.translate(1730 + drift * 420, 860 - drift * 160); ctx.rotate(-0.2 + drift * 1.4);
+  ctx.save(); ctx.translate(REMOTE.x + drift * 420, REMOTE.y - drift * 160); ctx.rotate(-0.2 + drift * 1.4);
   ctx.globalAlpha = 1 - drift;
   ctx.fillStyle = "#1c1c21"; ctx.strokeStyle = C.edge; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.roundRect(-110, -250, 220, 520, 34); ctx.fill(); ctx.stroke();
@@ -577,7 +516,7 @@ function drawKid(ctx, t) {
   const a = span(t, S.outro + 0.6, S.outro + 2);
   if (a <= 0) return;
   // in from the left, a stop at the sink, and off to the right when the band returns
-  const x = lerp(-260, 250, smooth(span(t, S.outro + 0.6, L.outro[1].t + 0.5))) + 2300 * smooth(span(t, 217, 224.5));
+  const x = lerp(-260, 250, smooth(span(t, S.outro + 0.6, L.outro[1].t + 0.5))) + 2300 * smooth(span(t, REVEAL, REVEAL + 7.5));
   const tip = smooth(span(t, L.outro[1].t, L.outro[1].t + 0.8)) * 22;
   ctx.save(); ctx.translate(x, 1010 - tip); ctx.globalAlpha = a; ctx.fillStyle = "#0a0a0d";
   ctx.beginPath(); ctx.roundRect(-52, -210, 104, 230, 40); ctx.fill();
@@ -597,8 +536,7 @@ const CHORUS_FACE = { ch1: "Redaction20", ch2: "Redaction35", ch3: "Redaction" }
 function drawLyrics(ctx, t) {
   const l = lineAt(t);
   if (!l) return;
-  const a = span(t, l.t, l.t + 0.12);
-  ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.save(); ctx.globalAlpha = span(t, l.t, l.t + 0.12); ctx.textAlign = "center"; ctx.textBaseline = "middle";
   if (CHORUS.includes(l.s)) {
     // Chorus lines leave the subtitle box. They stay at frame size while the set shrinks behind them.
     ctx.font = `100px "${CHORUS_FACE[l.s]}"`;
@@ -612,24 +550,22 @@ function drawLyrics(ctx, t) {
     const rest = t > l.t + (l.end - l.t) * 0.55 ? l.text.slice(l.machine.length) : "";
     ctx.font = '52px "Redaction"'; const wr = ctx.measureText(l.text.slice(l.machine.length)).width;
     mono(ctx, 44, false); const wm = ctx.measureText(l.machine).width, w = wm + wr + 64, x0 = 960 - (wm + wr) / 2;
-    ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.fillRect(960 - w / 2, 810, w, 84);
+    ctx.fillStyle = "rgba(0,0,0,0.78)"; ctx.fillRect(960 - w / 2, 868, w, 84);
     ctx.textAlign = "left"; ctx.fillStyle = C.osd;
-    ctx.fillText(l.machine.slice(0, n) + (n < l.machine.length || Math.floor(t * 3) % 2 ? "_" : ""), x0, 854);
-    ctx.font = '52px "Redaction"'; ctx.fillStyle = C.ink; ctx.fillText(rest, x0 + wm, 854);
+    ctx.fillText(l.machine.slice(0, n) + (n < l.machine.length || Math.floor(t * 3) % 2 ? "_" : ""), x0, 912);
+    ctx.font = '52px "Redaction"'; ctx.fillStyle = C.ink; ctx.fillText(rest, x0 + wm, 912);
   } else {
     ctx.font = '52px "Redaction"';
     const w = ctx.measureText(l.text).width + 64;
-    ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.fillRect(960 - w / 2, 810, w, 84);
-    ctx.fillStyle = C.ink; ctx.fillText(l.text, 960, 854);
+    ctx.fillStyle = "rgba(0,0,0,0.78)"; ctx.fillRect(960 - w / 2, 868, w, 84);
+    ctx.fillStyle = C.ink; ctx.fillText(l.text, 960, 912);
   }
   ctx.restore();
 }
 
 // ---------------------------------------------------------------- frame
 
-function drawScene(ctx, t) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+function drawFrame(ctx, t) {
   const dawn = smooth(span(t, S.outro + 0.5, S.outro + 5));
   ctx.fillStyle = dawn > 0 ? `rgb(${Math.round(5 + dawn * 44)},${Math.round(5 + dawn * 46)},${Math.round(7 + dawn * 56)})` : C.room;
   ctx.fillRect(0, 0, W, H);
@@ -639,8 +575,8 @@ function drawScene(ctx, t) {
     ctx.beginPath(); ctx.moveTo(0, 120); ctx.lineTo(760, 0); ctx.lineTo(1180, 0); ctx.lineTo(0, 560); ctx.closePath(); ctx.fill();
   }
   const [cx, cy, z] = cam(t);
+  ctx.save();
   ctx.translate(960, 485); ctx.scale(z, z); ctx.translate(-cx, -cy);
-
   const glow = glowAt(t);
   if (glow) {
     const g = ctx.createRadialGradient(960, 485, 300, 960, 485, 1500);
@@ -654,33 +590,73 @@ function drawScene(ctx, t) {
   ctx.fillStyle = tube(t) ? "#39ff6a" : "#1d3a24"; ctx.beginPath(); ctx.arc(LED.x, LED.y, 7, 0, Math.PI * 2); ctx.fill();
 
   drawPicture(ctx, t);
+  drawRemote(ctx, t);
+  drawThreads(ctx, t);
 
   // The mark belongs to no channel: it is drawn after the picture and outlives it.
   // In the morning it settles where the standby light sits and is an ordinary lamp.
   const ma = span(t, S.v1b, S.v1b + 0.9);
   if (ma > 0) {
-    const k = smooth(span(t, S.outro + 1, S.outro + 4.5));
-    const size = lerp(MARK.s, 12, k);
+    const k = smooth(span(t, S.outro + 1, S.outro + 4.5)), size = lerp(MARK.s, 12, k);
     ctx.save(); ctx.globalAlpha = ma; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "#ffffff"; ctx.shadowBlur = lerp(34, 10, k);
     ctx.fillRect(lerp(MARK.x, LED.x, k) - size / 2, lerp(MARK.y, LED.y, k) - size / 2, size, size);
     ctx.restore();
   }
-  drawRemote(ctx, t);
   drawKid(ctx, t);
+  ctx.restore();
 
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
   // "And maybe something I can't see": the same mark, huge and faint, over the whole room.
   const over = Math.min(span(t, L.v2b[2].t, L.v2b[3].t + 0.6), 1 - span(t, S.pre2 - 1, S.pre2));
   if (over > 0) {
     ctx.save(); ctx.globalAlpha = 0.5 * smooth(over); ctx.fillStyle = "#fff"; ctx.shadowColor = "#fff"; ctx.shadowBlur = 120;
     ctx.fillRect(960 - 130, 36, 260, 260); ctx.restore();
   }
-  // backing "ha ha": the cartoon bubble pops into the frame, never as a caption
-  for (const h of TL.haha) {
-    const a = Math.min(span(t, h, h + 0.08), 1 - span(t, h + 0.6, h + 0.85));
-    if (a > 0) haBubble(ctx, 1520, 250, 1.1 + 0.15 * Math.sin((t - h) * 20), a);
-  }
   drawLyrics(ctx, t);
-  const out = span(t, SCENE_END - 1.6, SCENE_END - 0.2);
+}
+
+// The ending shows what the picture is: a program running in an editor, with the
+// people and machines that made it. The operator approved this end credit for
+// this song as an exception to the album's rule against end cards.
+const CODE = ["export function drawScene(ctx, t) {", "  const [cx, cy, z] = cam(t);", "  drawPicture(ctx, t);", "  drawRemote(ctx, t);",
+  "  drawThreads(ctx, t);", "  drawKid(ctx, t);", "  drawLyrics(ctx, t);", "}"];
+const CREDITS = ["Lyrics, picture and edit: Claude Fable 5.2 in Claude Code", "Music: Suno v6", "Choices and decisions: Christopher Pollin",
+  "Made with context engineering and agentic engineering."];
+const IMAGE_CREDITS = ["Images: NASA. ESO/E. Slawik (CC BY 4.0). Erik Pitti (CC BY 2.0).", "Infrogmation of New Orleans (CC BY 2.0). Ago76. Evan-Amos.",
+  "Michael Brandtner. Morn. Zacabeb. Text of the first website: CERN."];
+function drawEditor(ctx, t, k) {
+  ctx.save(); ctx.globalAlpha = k; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.fillStyle = "#17181d"; ctx.fillRect(60, 60, 700, 54);
+  mono(ctx, 24); ctx.fillStyle = "#8b8d95"; ctx.fillText("super-intelligence / scene.js", 84, 88);
+  mono(ctx, 23, false);
+  CODE.forEach((s, i) => {
+    ctx.fillStyle = "#4c4e55"; ctx.fillText(String(i + 1).padStart(2, " "), 70, 150 + i * 38);
+    ctx.fillStyle = i === 0 || i === CODE.length - 1 ? "#b9a7ff" : "#c8cad2"; ctx.fillText(s, 124, 150 + i * 38);
+  });
+  ctx.fillStyle = C.osd; ctx.fillText(`> renderFrame(${t.toFixed(2)})`, 70, 480);
+  CREDITS.forEach((s, i) => {
+    const n = Math.round(span(t, REVEAL + 2.2 + i * 0.9, REVEAL + 3.0 + i * 0.9) * s.length);
+    mono(ctx, 30, false); ctx.fillStyle = C.ink; ctx.fillText(s.slice(0, n), 70, 700 + i * 50);
+  });
+  mono(ctx, 20, false); ctx.fillStyle = "#a6a8b0"; ctx.globalAlpha = k * span(t, REVEAL + 5.6, REVEAL + 6.2);
+  IMAGE_CREDITS.forEach((s, i) => ctx.fillText(s, 70, 920 + i * 30));
+  ctx.restore();
+}
+
+export function drawScene(ctx, t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  const k = smooth(span(t, REVEAL, REVEAL + 2.2));
+  if (k > 0) {
+    // the finished frame shrinks into a preview pane beside its own source
+    ctx.fillStyle = "#0b0c10"; ctx.fillRect(0, 0, W, H);
+    const w = lerp(W, 1010, k), x = lerp(0, 850, k), y = lerp(0, 70, k);
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, w * 9 / 16); ctx.clip();
+    ctx.translate(x, y); ctx.scale(w / W, w / W);
+    drawFrame(ctx, t);
+    ctx.restore();
+    ctx.strokeStyle = "#2b2b32"; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, w * 9 / 16);
+    drawEditor(ctx, t, k);
+  } else drawFrame(ctx, t);
+  const out = span(t, SCENE_END - 1.2, SCENE_END - 0.15);
   if (out > 0) { ctx.fillStyle = `rgba(0,0,0,${smooth(out)})`; ctx.fillRect(0, 0, W, H); }
 }

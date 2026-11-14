@@ -40,29 +40,38 @@ The operator named Massive Attack's Teardrop, a techno feeling and a grunge feel
 
 ## Treatment
 
-The operator asked for a clip in the manner of a fast title-sequence montage on a music channel, with scenes from The Simpsons and other 1990s material. Existing programmes, their characters, theme music and channel logos are protected works, and the album stages its songs without real brands. The video therefore keeps the principle of the request and draws every channel itself. A silent study on a placeholder grid came first and was replaced by the full scene once the recording existed.
+The operator asked for a clip in the manner of a fast title-sequence montage on a music channel, with scenes from The Simpsons and other 1990s material. Existing programmes, their characters, theme music and channel logos are protected works. A first full video therefore drew eight invented channels in code. The operator saw it on 2026-11-14 and found the programme repetitive. He asked for real 1990s material, for the set dissolving into tentacle-like agent swarms that slowly take control, for a more professional finish and for an ending that shows the video as made by Claude in an AI agent. Music and song stay as they are. The first version is kept locally as `out/super-intelligence-v1.mp4`.
 
-The stage is a television set late at night, staged in [scene.js](../video/super-intelligence/scene.js). A thumb on a remote zaps through eight invented channels, which are a flat cartoon with a "HA HA" speech bubble, a music channel with a caption block, a virtual pet in a plastic egg with three buttons, a sitcom with a laugh sign, a handheld game, a rave, a teletext page and a screensaver.
+He approved two exceptions to album rules for this song on the same day. The video shows real brands and objects in its photographs, and it closes with an end credit.
+
+### Material
+
+Newspaper pages of the 1990s are protected, so the programme uses photographs and documents under free licences, taken from Wikimedia Commons, and sets real events in its own words. [source-manifest.json](../video/super-intelligence/source-manifest.json) records each file with its Commons page, licence, author, stored size and hash. Only public-domain, CC0 and CC BY files are used, because share-alike files would bind the licence of the video. The licence fields come from the Commons API. The year in a caption is the date of the image record, and for Deep Blue the year of the match as IBM's account gives it. The text on the first-website panel quotes one phrase from CERN's restored first website.
+
+The decade that feels safe in retrospect is the decade in which the web was opened and a machine beat the chess world champion. The programme carries that argument by placing both among the Love Parade, the comet and the Game Boy.
+
+### Course of the video
+
+The stage is a television set late at night, staged in [scene.js](../video/super-intelligence/scene.js), with a thumb on a remote in front of it.
 
 | Intended reading | Visible action | Continuity |
 |---|---|---|
-| The human is in control | The thumb presses, the remote's light answers, the channel changes | The channel number follows every press |
-| Something silent has arrived | A small white mark sits in every channel at the same place and never blinks | Position and size of the mark stay fixed until the end |
-| Care fails | The pet loses its hearts and becomes a gravestone | The same egg returns at the end |
-| The speed exceeds the human | The set zaps by itself, the thumb leaves the remote, the cuts dissolve into one calm light | The mark stays sharp while the channels blur |
-| It cannot be switched off | The thumb returns and switches the set off, the picture collapses, the mark stays lit | The mark outlives the picture |
-| The relation is reversed | The set comes back on by itself, and the creature in the egg is a small human that beeps | The egg, its hearts and its buttons are unchanged |
+| The human is in control | The thumb presses, the remote's light answers, the picture changes | The channel number follows every press |
+| Care fails | Between the photographs a virtual pet in a plastic egg loses its hearts and becomes a gravestone | The same egg returns with a small human inside |
+| Something silent has arrived | A small white mark sits in every picture at the same place and never blinks | Position and size of the mark stay fixed until the morning |
+| It spreads | Threads grow out of the mark, inside the picture, along the floor to the remote and across the room, and small marks travel outwards on them | The threads only ever grow, and they never strike |
+| The human is small | In the choruses the picture tears like damaged tape and the camera pulls back until the set is small in the room | The lyric stays at frame size |
+| Sparing and being spared | An ant carries a crumb across the remote, the thumb hangs above it and stays still, then the same mark stands large over the room | The thumb's gesture and the mark's position mirror each other |
+| It cannot be switched off | The thumb switches the set off at the test card, mark and threads stay lit, the set comes back on by itself | The mark outlives the picture |
+| Consent at speed | The decade races past in three rows and the remote drifts out of the frame | The threads carry on |
+| It is ordinary | In the morning the threads are wiring, a child brushes their teeth, the mark is the standby light | The same room in daylight |
+| It is made | The frame shrinks into a preview pane beside its own source code, and a credit names model, tool, music generator and operator | The scene keeps running inside the pane |
 
-Whether a viewer reads the white mark as the superintelligence is an intended reading. No viewer has been asked.
+Whether a viewer reads mark and threads as the superintelligence is an intended reading. No viewer has been asked. The operator's word was tentacles. The threads are kept slow and without attack, because a striking swarm would contradict the last chorus and the album already has a swarm in Jagged Alien Intelligences.
 
-The dissolve during the fast zapping has a second reason. Cuts above three per second would flash across the whole picture, so the scene lowers their contrast as the rate rises, and the rave channel moves its light smoothly.
+Human lines are set in Redaction and the one machine sentence in Space Mono. The chorus uses a damaged Redaction grade in the first two choruses and the regular cut in the last. A line is shown from its onset to the next onset, so two lines never overlap, and the heaviest damage grades are not used, because both were known weaknesses of earlier videos. Picture changes stay under three per second.
 
-## How the treatment follows the song
-
-The full scene adds four things to the table above. In each of the first two choruses the picture tears like damaged tape, the lyric leaves the subtitle box, and the camera pulls back on "an ant beneath your thumb" until the set is small in the room. In the second verse an ant carries a crumb across the remote, the thumb hangs above it and stays still, and afterwards the same white mark stands large over the whole room. In the bridge the channels dissolve into calm light, and "It wrote this line." types itself as the only line in the interface face. In the final chorus all channels race past in three rows and the remote drifts out of the frame. In the morning the set is off, a child brushes their teeth on tiptoe, and the mark sits where the standby light is.
-
-Human lines are set in Redaction and the one machine sentence in Space Mono. The chorus uses a damaged Redaction grade in the first two choruses and the regular cut in the last. A line is shown from its onset to the next onset, so two lines never overlap, and the heaviest damage grades are not used, because both were known weaknesses of earlier videos.
-
+The end credit names Claude Fable 5.2 in Claude Code, Suno and the operator, and uses the project's own wording, context engineering and agentic engineering. The operator had not fixed a wording when it was built.
 ## Recording and timing
 
 The source is the official MP3 download of the chosen take, kept as `source/original.mp3` with its hash in `source/meta.json`. A WAV download was requested and did not arrive. The take runs at about 111 BPM, while the style prompt asked for 78, and Suno sang the written lyrics almost word for word.
@@ -75,10 +84,10 @@ From `video/` the song renders with the existing environment.
 
 ```powershell
 .venv\Scripts\python tools\prepare_local.py super-intelligence --language en
-.venv\Scripts\python tools\render.py super-intelligence --workers 2 --phone
+.venv\Scripts\python tools\render.py super-intelligence --module --workers 2 --phone
 ```
 
-On 2026-11-14 the syntax checks of scene and timeline passed, and a repeatability check over seventeen times across the song returned identical frames in repeated order and in a fresh page. Stills from every section were inspected as contact sheets and two frames at larger size. Nobody has listened to the take against the picture, so perceptual sync is unverified. The export checks are recorded in the journal.
+The scene is an ES module that decodes its images before the first frame and draws from one native-resolution raster copy per image, so it renders with `--module`. On 2026-11-14 the syntax check passed, and a repeatability check over twenty-one times across the song, including the first use of every kind of image, returned identical frames in repeated order and in a fresh page. Stills from every section were inspected as contact sheets and two frames at larger size. Nobody has listened to the take against the picture, so perceptual sync is unverified. The export checks are recorded in the journal.
 
 The album builder takes its line cues for the page from the raw forced alignment. The highlighted line on the album page can therefore be wrong in the bridge, where the alignment failed, while the video shows the corrected times.
 
