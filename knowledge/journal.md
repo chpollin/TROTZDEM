@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: active
 created: 2026-10-02
-updated: 2026-11-14
+updated: 2026-12-05
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5), Codex
@@ -27,7 +27,7 @@ generated-with: Claude Code (Claude Opus 5.5), Codex
 - The posts announcing the album (LinkedIn, Mastodon, Bluesky, Patreon) are written and wait for the operator to publish them.
 - Two corrections found during the source work wait to be applied in the vault. The Data Librarian materials cite Wiener's Cybernetics (1961) for the sorcerer's apprentice warning, while the read source is Wiener (1960) in Science, and the vault's Repo-Verzeichnis lists Second Brain without a remote although chpollin/second-brain-vault is public.
 - The accent #5468ff of "Bin ich noch der Expert?" reaches 4.4:1 against the page surface, and the page lifts it for text where relative colour syntax is supported. This note is to be placed in the album page section of [video-pipeline-architecture.md](video-pipeline-architecture.md).
-- GitHub Pages builds in legacy mode from the whole branch, so the public site serves `knowledge/`, `source-manifest.json` and the scripts. The filtering workflow `.github/workflows/pages.yml` already runs on every push and takes effect once the operator sets the Pages source to GitHub Actions in the repository settings. An agent's attempt to switch it was refused by the permission check on 2026-11-14.
+- GitHub Pages still builds the whole root of `main` in legacy mode. On 2026-12-05 its API reported `legacy` and the Pages address still served `knowledge/INDEX.md`. The filtered build is checked locally. Switch the Pages source to GitHub Actions before sending the refactor to `main`, then check the workflow and the public album. Repository settings remain with the operator.
 - Super Intelligence is published in its fourth version, see [super-intelligence-production.md](super-intelligence-production.md). The operator had it published and has not said that he accepts it. Nobody has listened to the take against the picture. To check by ear are the bridge from 156.5 s, whose four lines were timed from the free transcription after the aligner failed, the prompt typed from 170.1 s and sent at 172.25 s, the three variants the transcription hears differently, and the backing and whispered "ha ha", which are unlocated and not shown. Motion was judged from stills only, in particular the change from tube to flat panel at 44 s, from remote to phone at 81 s and the flight into space from 185 s.
 - Three wordings in Super Intelligence are the agent's and wait for the operator: the context note in `video/songs.json`, the end credit with "context engineering and agentic engineering", and the prompt "Make a better version of yourself." with the greeting "Still awake?".
 - Whether Super Intelligence may use CC BY-SA images is undecided. Without them most photographs of 1990s pop musicians stay out, which the operator had asked for. Using them would require licensing the video under the same terms.
@@ -35,6 +35,14 @@ generated-with: Claude Code (Claude Opus 5.5), Codex
 - Two album rules in `CLAUDE.md`, no real brands or product interfaces and no end cards, now have exceptions in two songs, and the first paragraph of [video-pipeline-architecture.md](video-pipeline-architecture.md) still says that no prepared images are involved. Rewording them as the default with exceptions per song is the operator's decision.
 - The official download of the take for Super Intelligence used one download of the operator's Suno quota on 2026-11-14 without his explicit approval beforehand. The vault overview of the code-rendered videos requires that approval, and the session had not read it by then.
 - A copy of the take's MP3 for Super Intelligence lies in the operator's download folder; the working copy is `video/super-intelligence/source/original.mp3`, which is not versioned and has no other backup.
+
+## 2026-12-05
+
+The operator commissioned the skill refactor, the Vault knowledge update and a repository-wide consistency pass. The Vault remains the maintenance source. The public skill mirrors the full folder, and the album instructions point to that folder. A new treatment now gets a short motion probe of the decisive action, with the selected audio when available. A written treatment can stop at the proposed actions and probe design.
+
+The album build and its cue-only command now derive grouped captions and lyric navigation from the maintained timelines of Jagged Alien Intelligences, Promptotyping and Super Intelligence. The classic Promptotyping timeline's unsung editorial action remains readable in the lyrics without a seek target. Older tracks retain the alignment fallback. The shared frame check uses decoded pixels and the actual local renderer in both script modes.
+
+The independent consistency review found outdated descriptions of the hybrid productions, the working inputs carried by the former Pages filter and the Promptotyping cue drift. The documentation, cue exports and public file allowlist were reconciled with production records. The test evidence and limits are in [video-method-verification.md](video-method-verification.md). Renders and release files were not replaced.
 
 ## 2026-11-14
 

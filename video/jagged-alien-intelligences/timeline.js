@@ -1013,6 +1013,9 @@ export const SECTIONS = [
  * @param {number} t
  * @returns {TimedLine|null}
  */
+// The page uses the same phrase boundaries and wording as the scene and SRT.
+export const PAGE_CUES = LINES;
+
 export function captionAt(t) {
   if (!Number.isFinite(t)) return null;
   return LINES.find(line => t >= line.start && t < line.end) ?? null;

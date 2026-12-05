@@ -371,6 +371,7 @@
     },
     {
       "slug": "jagged-alien-intelligences",
+      "cueSource": "module",
       "title": "Jagged Alien Intelligences",
       "poster": 69.4,
       "accent": "#ffbd55",
@@ -388,6 +389,7 @@
     },
     {
       "slug": "promptotyping",
+      "cueSource": "classic",
       "title": "Promptotyping",
       "poster": 141.6,
       "accent": "#ff8770",
@@ -401,6 +403,7 @@
     },
     {
       "slug": "super-intelligence",
+      "cueSource": "module",
       "title": "Super Intelligence",
       "poster": 43.0,
       "accent": "#27c7c0",

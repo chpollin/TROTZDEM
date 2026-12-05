@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: draft
 created: 2026-10-15
-updated: 2026-10-20
+updated: 2026-12-05
 language: en
 generated-with: Codex
 related: [INDEX.md, video-pipeline-architecture.md]
@@ -96,3 +96,13 @@ The current album builder still derives companion cues from raw alignment indepe
 ### Verified local rollout
 
 The existing sync-skills.ps1 was run with this repository's skill/ as SourceSkillRoot and the personal .claude/skills and .agents/skills roots as targets. Its initial dry run identified only code-musikvideo for copying. The scoped copy succeeded and the second dry run reported it current in both roots. Independent SHA-256 comparisons of every skill file matched the canonical source, including the added references and saved cases. Other installed skills were retained. Native automatic selection of the revised discovery text in a fresh session was not exercised. No push, release upload or video publication was performed.
+
+## Refactor and album integration, 2026-12-05
+
+An independent planning comparison used an existing text-free transition, a player with a rejected raw hook onset and a written treatment with two refrains. Both skill versions preserve the bounded transition. The revision specifies the common seek time for the three source lines, the caption's maintained interval and an early motion probe across the two refrains. The reviewer found that the condensed skill should still say a written treatment can finish with the planned probe. The entrypoint now states that boundary. The comparison used written briefs and instructions, without an executed production or an audience response.
+
+The local cue regression compared the checked-in exports with the three real timelines and exercised legacy fallback and a rejected invalid cue. The normal build's cue calculation matched the checked-in site for every track. The existing Jagged timeline, subtitle and swarm tests and the local browser test for missing preview dependencies passed. The shared frame command returned matching decoded pixels after seeking and in fresh contexts for sampled Jagged, Super Intelligence and Promptotyping frames.
+
+The workflow's allowlist command assembled a temporary Pages tree. All album entries in authored order had their poster, thumbnail and live data, and the tree omitted project knowledge, production tools and local players. At 1280 × 800 and 360 × 740 the local browser used the existing web encodes for playback. It sought all three Jagged author lines to 98.88 s, used one native cue through 102.36 s, retained the Super Intelligence bridge onsets, and used the corrected classic Promptotyping cues. The legacy System Prompt track and plain text after an unavailable live data file were also exercised. The public release media and the rendered scenes were unchanged. Listening, audience comprehension and automatic selection in a fresh agent session remain unverified.
+
+GitHub Pages still reported legacy deployment from the root of `main`. The locally checked tree establishes the intended artifact. It is not evidence that the site deployed that artifact.

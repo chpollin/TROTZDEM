@@ -16,14 +16,16 @@ album.json built that way must not be committed, because Pages has no renders.
     python tools/build_album.py                  # web encodes, release URLs (release "videos")
     python tools/build_album.py --release other  # another release tag
     python tools/build_album.py --local          # local renders, preview only
+    python tools/build_album.py --refresh-cues    # update opted-in tracks without re-encoding
 """
 
 import argparse
-
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 VIDEO = Path(__file__).resolve().parent.parent
 RELEASE_URL = "https://github.com/chpollin/TROTZDEM/releases/download/{tag}/{slug}.mp4"
@@ -96,16 +98,120 @@ def norm(text):
     return re.sub(r"[^\w]", "", text.lower())
 
 
-def live_data(song_dir, display):
-    """Loudness at 10 Hz and line cues for the page, so it can follow the music and the singing.
+def _timeline_cues(
+    song_dir: Path, display: str, duration: float, mode: str
+) -> list[tuple[float, list[int], str, float]]:
+    """Map reviewed caption intervals to the original display lines in order."""
+    timeline = song_dir / "timeline.js"
+    export = Path(__file__).with_name("export_cues.mjs")
+    try:
+        raw = subprocess.run(
+            ["node", str(export), mode, str(timeline)],
+            capture_output=True,
+            check=True,
+            encoding="utf-8",
+        ).stdout
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(
+            f"{timeline}: cue export failed\n{exc.stderr.strip()}"
+        ) from exc
+    lines = [norm(line) for line in display.splitlines()]
+    result = []
+    cursor = 0
+    previous_end = 0.0
+    for cue in json.loads(raw):
+        start, end, text = cue["start"], cue["end"], cue["text"]
+        if not (
+            isinstance(start, (int, float))
+            and isinstance(end, (int, float))
+            and math.isfinite(start)
+            and math.isfinite(end)
+            and previous_end <= start < min(end, duration)
+            and end
+            <= duration + 0.05  # The mux and displayed duration may round differently.
+            and isinstance(text, str)
+            and text.strip()
+            and isinstance(cue["sourceLines"], list)
+            and cue["sourceLines"]
+        ):
+            raise ValueError(f"{timeline}: invalid caption interval or wording: {cue}")
+        indices = []
+        for source in cue["sourceLines"]:
+            line = norm(source)
+            if not line:
+                raise ValueError(f"{timeline}: empty source line for {text!r}")
+            try:
+                index = lines.index(line, cursor)
+            except ValueError as exc:
+                raise ValueError(
+                    f"{timeline}: cannot match {source!r} in the display lyrics"
+                ) from exc
+            indices.append(index)
+            cursor = index + 1
+        result.append((start, indices, text, min(end, duration)))
+        previous_end = end
+    return result
 
-    The cues map the forced alignment (source/align.json) onto the display lyrics in order.
-    The aligner tends to stretch a line's first word back into the pause before it, so a
-    long gap after the first word moves the cue to just before the second word.
-    """
-    m = re.search(r"const AUDIO_RMS = \[([^\]]*)\]", (song_dir / "analysis.js").read_text(encoding="utf-8"))
+
+def _write_live(path: Path, data: dict) -> None:
+    """Replace one generated file only after its complete JSON has been written."""
+    temporary = NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=path.parent, delete=False
+    )
+    pending = Path(temporary.name)
+    try:
+        with temporary:
+            json.dump(data, temporary, ensure_ascii=False, separators=(",", ":"))
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def _refresh_cues() -> None:
+    config = json.loads((VIDEO / "songs.json").read_text(encoding="utf-8"))
+    album = json.loads((VIDEO / "album.json").read_text(encoding="utf-8"))
+    modes = {
+        song["slug"]: song["cueSource"]
+        for song in config["songs"]
+        if "cueSource" in song
+    }
+    updates = {}
+    for song in album["songs"]:
+        slug = song["slug"]
+        if slug not in modes:
+            continue
+        path = VIDEO / "live" / f"{slug}.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["cues"] = _timeline_cues(
+            VIDEO / slug, song["lyrics"], song["duration"], modes[slug]
+        )
+        updates[path] = data
+    for path, data in updates.items():
+        _write_live(path, data)
+        print(f"Refreshed {path.name}")
+
+
+def live_data(
+    song_dir: Path, display: str, duration: float, cue_mode: str | None
+) -> dict:
+    """Loudness and page cues for an album entry."""
+
+    m = re.search(
+        r"const AUDIO_RMS = \[([^\]]*)\]",
+        (song_dir / "analysis.js").read_text(encoding="utf-8"),
+    )
     rms = [int(v) for v in m.group(1).split(",") if v] if m else []
-    envelope = [round(sum(rms[i:i + 5]) / len(rms[i:i + 5])) for i in range(0, len(rms), 5)]
+    envelope = [
+        round(sum(rms[i : i + 5]) / len(rms[i : i + 5])) for i in range(0, len(rms), 5)
+    ]
+    if cue_mode is not None:
+        return {
+            "rate": 10,
+            "envelope": envelope,
+            "cues": _timeline_cues(song_dir, display, duration, cue_mode),
+        }
+
+    # Legacy tracks map the aligner output onto the display text.
     cues = []
     align = song_dir / "source" / "align.json"
     if align.exists():
@@ -144,7 +250,17 @@ def main():
     ap.add_argument("--release", metavar="TAG", default="videos", help="release whose URLs the page plays (default: videos)")
     ap.add_argument("--local", action="store_true", help="play the local renders instead, preview only, never commit the result")
     ap.add_argument("--skip", nargs="*", default=[], help="songs whose render is still a draft")
+    ap.add_argument(
+        "--refresh-cues", action="store_true", help="refresh maintained cues only"
+    )
     args = ap.parse_args()
+    if args.refresh_cues:
+        if args.local or args.skip or args.release != "videos":
+            ap.error(
+                "--refresh-cues operates on the existing album and takes no build options"
+            )
+        _refresh_cues()
+        return
     (VIDEO / "posters" / "thumbs").mkdir(parents=True, exist_ok=True)
     thumb_ext, thumb_opts = thumb_codec()
     cfg = json.loads((VIDEO / "songs.json").read_text(encoding="utf-8"))
@@ -195,7 +311,8 @@ def main():
         if contrast(songs[-1]["accent"], SURFACE) < 4.5:
             print(f"{slug}: accent {songs[-1]['accent']} reaches only {contrast(songs[-1]['accent'], SURFACE):.1f}:1 against the surface")
         (VIDEO / "live").mkdir(exist_ok=True)
-        (VIDEO / "live" / f"{slug}.json").write_text(json.dumps(live_data(VIDEO / slug, lyrics), separators=(",", ":")), encoding="utf-8")
+        live = live_data(VIDEO / slug, lyrics, dur, s.get("cueSource"))
+        _write_live(VIDEO / "live" / f"{slug}.json", live)
         songs[-1]["live"] = f"live/{slug}.json"
         making = VIDEO / slug / "making.txt"
         songs[-1]["making"] = making.read_text(encoding="utf-8").strip() if making.exists() else ""

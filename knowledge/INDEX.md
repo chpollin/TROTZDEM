@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: draft
 created: 2026-10-02
-updated: 2026-11-14
+updated: 2026-12-05
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5), Codex
@@ -16,7 +16,7 @@ generated-with: Claude Code (Claude Opus 5.5), Codex
 
 # Index
 
-TROTZDEM is an experiment with generative AI, an album of songs generated with Suno, with lyrics by Claude Opus, and a series of music videos rendered from code, with generated image layers in Jagged Alien Intelligences, published at https://chpollin.github.io/TROTZDEM/. The skill for building such a video from one's own song is `skill/code-musikvideo/SKILL.md`. The action layer is `CLAUDE.md` in the repository root.
+TROTZDEM is an experiment with generative AI, with Suno songs and code-rendered videos at https://chpollin.github.io/TROTZDEM/. The [skill folder](../skill/code-musikvideo/) includes the procedure and its references. The action layer is [CLAUDE.md](../CLAUDE.md).
 
 ## Documents
 
@@ -27,9 +27,9 @@ TROTZDEM is an experiment with generative AI, an album of songs generated with S
 - [video-method-verification.md](video-method-verification.md) records the reusable skill's transfer and hybrid-revision checks, observed rendering results and open verification limits.
 
 - [jagged-alien-intelligences-production.md](jagged-alien-intelligences-production.md) carries the selected recording, hybrid video treatment, local build and listening-review limits.
-- [promptotyping-production.md](promptotyping-production.md) carries the treatment and production plan for Promptotyping, in which the song's own lyrics become the research material of the artefacts.
+- [promptotyping-production.md](promptotyping-production.md) records the scene built from the song's own lyrics, the revised treatment and open listening checks.
 
-- [super-intelligence-production.md](super-intelligence-production.md) carries the core reading, working lyrics, intended sound and silent scene study of Super Intelligence, a song without a recording.
+- [super-intelligence-production.md](super-intelligence-production.md) records the selected recording, photographic treatment, corrections to the bridge timing and the published cut.
 
 ## Terms
 

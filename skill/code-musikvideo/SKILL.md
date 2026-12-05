@@ -3,37 +3,29 @@ name: code-musikvideo
 description: Produces and revises code-rendered music, explainer and promotional videos, including hybrid animation with supplied or generated image layers. Use for Musikvideo aus Code, Erklärvideo aus Code, Werbevideo aus Code, Code-gerenderte Videos, and retiming existing canvas videos. Covers content-led visual direction, evidenced timing and inspected exports; standalone image generation and song composition are separate tasks.
 ---
 
-Produces a video whose visual actions serve its content, through recoverable sources, a maintained timeline, deterministic rendering and inspected exports. Preserve the published skill name.
+Produces or revises a video from a chosen source, a maintained timeline and a deterministic scene, with an inspected preview or export.
 
 ## Reads
 
 - The target project's action layer, knowledge entrypoint, source and licence records, accepted design decisions and open review notes. Resolve them from the actual target root, never from the installed skill's parent directory.
-- In the reference repository chpollin/TROTZDEM, [pipeline architecture](https://github.com/chpollin/TROTZDEM/blob/main/knowledge/video-pipeline-architecture.md) for implementation and [video commands](https://github.com/chpollin/TROTZDEM/blob/main/video/README.md) for commands and environment. Find an existing checkout first. If unavailable, read those files through an available connector or browser. An installed skill does not contain the renderer.
-- [Video formats](references/video-formats.md) for the commissioned format.
-- [Visual direction](references/visual-direction.md) when developing or materially revising the treatment. Small timing or text corrections retain the accepted treatment.
-- [Hybrid assets](references/hybrid-assets.md) when supplied or generated raster layers enter the scene.
-- [Timing and text](references/timing-and-text.md) when audio, captions, subtitles or a companion player need alignment.
-- In the operator's vault, where reachable, Projects/Eigenforschung/Code-gerenderte Videos/Project Overview Code-gerenderte Videos.md for cross-project decisions. Project evidence and material remain in their repositories. A current commissioned exception takes precedence over an older project overview; record its scope.
+- In the operator's vault, where reachable, `Projects/Eigenforschung/Code-gerenderte Videos/Project Overview Code-gerenderte Videos.md` for cross-project decisions, including source purchases and workstation constraints. Record the scope of any current commissioned exception.
+- If an implementation example is needed, use TROTZDEM's [pipeline architecture](https://github.com/chpollin/TROTZDEM/blob/main/knowledge/video-pipeline-architecture.md) and [video commands](https://github.com/chpollin/TROTZDEM/blob/main/video/README.md). Prefer an existing checkout. The skill folder contains instructions and cases.
 
 If a binding rule or required source is unreadable, hold the dependent change and continue independent inspection. Check instructions, tools, authenticated services and authorisation separately.
 
 ## Procedure
 
-1. Establish purpose, audience, format, accepted decisions and delivery from the actual commission and material. Reuse suitable scenes and the existing toolchain. Read the player and renderer before invoking them. Layouts and loading contracts differ. A remote repository is optional for local work.
-2. For a new treatment, derive a compact creative brief and observable visual actions using the visual-direction reference. Explain how the central motif changes across the video. Use the available context and reversible assumptions; ask only for an unresolved decision that materially changes the result. A revision need not restart concept development.
-3. Choose code-only or hybrid production under the commissioned design. Verify generation tools separately when needed. Missing image-generation capability does not justify silently substituting a different treatment. Record source audio, text, images, fonts and brand material with origin, use and permission evidence. Preserve recoverable inputs, including generated source images. Measurements and renders may be regenerated. A local project still needs a backup.
-4. Before dependent execution, actually start the required runtime. Pure concept or instruction review needs no render startup. Rendering requires a verified Python/Playwright environment, usable Chromium and ffmpeg/ffprobe. Audio analysis needs its own environment only when commissioned. Preserve working pins and use project installation instructions for missing dependencies. Do not replace models or GPU packages speculatively.
-5. Prepare timing for the selected format. For songs, inspect the existing tools/prepare_local.py help before using it from the target video's actual root. Use the selected recording and approved cut. Prompt tempo, meter, duration and key are intentions. Generated measurements are regenerated from the source. Apply the timing-and-text reference to discrepancies and uncertainty.
-6. Maintain source-bound text, sections, events, timing evidence and the scene duration outside the drawing logic. Use one maintained source for scene captions, subtitles, preview and companion-page cues. Verify downstream consumers use corrected timing. Preserve meaningful instrumental openings, pauses and tails in a commissioned full take.
-7. Implement drawScene(ctx, t) with seeded randomness and no wall-clock or frame-history dependency. Initialise graphics after fonts and images are ready. Inspect the actual player contract for shared assets, fonts, scene offsets and module/classic loading. Use a verified image-loading path and confirm canvas export. Runtime requests to external services are unnecessary. Required local analysis and assets must fail visibly when missing, with a regeneration route where applicable.
-8. Render selected stills and short segments before a full export. Include transitions, dense text, the opening, ending and delivery crops. Inspect whether visual actions express the intended relationship as well as whether they draw correctly. Revise concrete defects. Review-round counts do not establish quality. Check delivery-size readability, safe area, motion and flashes; keep large-area flashing at or below three flashes per second.
-9. Check decoded-pixel repeatability before the full render, including image-state changes. Then render with at most two workers on the operator's workstation, small still batches and no competing heavy render or audio preparation. An unavailable process view is unknown and must be resolved. Delegation is optional under the current environment's instructions. Briefs name allowed writes, shared contracts, resource limits and publication scope. The coordinator checks actual files and behaviour.
-10. Verify the export below. Preserve the last good output through atomic replacement or a new output name. Prepare a delivery encode without overwriting the master. Technical verification, comprehension review, aesthetic acceptance, rights clearance and publication are distinct outcomes.
-11. Record durable decisions, actual checks and unresolved contributions in the existing knowledge base. If album or site integration is commissioned, use its builder, check earlier entries remain intact, verify the new entry in the actual player, and update attribution for hybrid material. Skill maintenance or local integration does not grant publication authority.
+1. Establish the purpose, audience, delivery and prior decisions. For a new treatment, read [Video formats](references/video-formats.md) and [Visual direction](references/visual-direction.md). Define the decisive visible change before extending a scene across the recording. For a bounded revision, preserve the accepted treatment and inspect the affected passage and consumers. For a review, sample the existing result and report the evidence and limits.
+2. Read [Hybrid assets](references/hybrid-assets.md) when supplying or generating raster layers. Record provenance and permission for source materials and preserve recoverable originals. Confirm generation capability before committing to a new asset. A local project still needs a backup.
+3. Use the actual recording and approved cut. Read [Timing and text](references/timing-and-text.md) for audio, captions or companion cues. Maintain text, onsets, editorial events and duration outside the drawing code. Derive commissioned consumers from that timing and verify their use of corrections.
+4. For commissioned execution, read the target player or preparation and rendering commands before running them. Start the required runtime, including its browser and encoder for rendering. Use the existing environment and pins. Start audio preparation only when needed. Surface missing dependencies before dependent work.
+5. Draw each frame as `drawScene(ctx, t)`, with seeded randomness, independent of wall-clock time and earlier frames. Use the target player's local asset and font loading path. Required inputs fail visibly. For a new or materially revised treatment, make an early short probe of the decisive action with the selected audio when available. Inspect motion and readability in the intended delivery size before expanding the scene. For a timing revision, probe the changed passage and its boundaries.
+6. Before a full export, check decoded-pixel repeatability. On the operator's workstation use at most two workers, small still batches and no concurrent heavy render or audio preparation. Resolve an unknown process view before starting a heavy job. Keep the last good output through atomic replacement or a new name. Encode a delivery copy separately.
+7. Record durable decisions, actual checks and open questions in the project's source records. With commissioned site integration, use its builder and check the actual player, earlier entries and attribution.
 
 ## Boundaries
 
-- Maintain this skill at the [canonical repository source](https://github.com/chpollin/TROTZDEM/tree/main/skill/code-musikvideo), then distribute verified copies. The vault register identifies this external maintenance source, outside the ordinary vault rollout.
+- Maintain the published skill name and edit the vault source at `.claude/skills/code-musikvideo/`. Deploy local copies through the vault rollout and mirror the complete folder to `skill/code-musikvideo/` in TROTZDEM.
 - Project rules override examples. TROTZDEM's interface staging, colours and exclusion of real brands belong to that album. Other projects may retain authorised brands, text-free treatments and different visual language.
 - Illustrative or generated material is not evidence of a client outcome, scientific result or historical reading. Preserve those distinctions in claims and provenance.
 - Read current provider and asset terms when rights clearance is commissioned. Code licensing alone does not establish rights to voices, weights, music or depicted material.
@@ -41,20 +33,14 @@ If a binding rule or required source is unreadable, hold the dependent change an
 
 ## Verification
 
-Use only options confirmed by the target renderer's help. The reference module scene needs explicit module mode; classic scenes retain their existing path. Typical checks from the actual video root are:
+Use only options confirmed by the target renderer's help. Check the source, scene and stream durations within frame and codec rounding, then decode the export. Inspect the selected samples against the preview, including meaningful transitions, dense text, opening and ending, delivery crops, safe areas and large-area flashes. Keep large-area flashing at or below three flashes per second. Example export checks:
 
 ```text
-node --check <slug>/scene.js
-node --check <slug>/timeline.js
-python tools/render.py --help
-python tools/render.py <slug> --still <chosen-seconds>
-python tools/render.py jagged-alien-intelligences --module --still 69.2 160.7
-python tools/render.py <slug> --from <start> --to <end> --name <new-check-name> --workers 1
 ffprobe -v error -show_entries stream=codec_type,duration,width,height,r_frame_rate -show_entries format=duration -of json <export.mp4>
 ffmpeg -v error -i <export.mp4> -f null -
 ```
 
-Check generated analysis syntax only where that JavaScript file exists. Compare audio, scene and exported stream durations with frame/codec rounding. Inspect frames extracted from the export against corresponding stills, allowing lossy differences. Listen to a segment for sync when audio is present. If listening is unavailable, leave perceptual sync unverified. A probe or ASR result does not replace listening.
+Listen against the picture around difficult entries and transitions. If listening is unavailable, identify the unchecked passages. A probe or ASR result does not establish perceptual sync.
 
 Compare ready-player PNG exports at t, another time, and t again, decoding pixels outside the browser. Compare t in a fresh context too. Include the first use of an image, altered object states and transitions between them. Investigate mismatches before accepting parallel rendering; the hybrid reference covers scaled-image cache behaviour. Inspect requested crops separately. Missing tools leave concrete checks unperformed.
 
@@ -64,4 +50,4 @@ For a central metaphor, try a brief comprehension review when useful. Give the v
 
 ## Output
 
-Deliver the inspected preview or export, concept and timing basis, actual checks and remaining editorial or rights questions. Distinguish inferred decisions from accepted choices. Report skill maintenance separately from video acceptance and publication.
+For a written treatment, deliver the proposed actions and the planned probe. For a production or revision, deliver the inspected preview or export, its concept and timing basis, actual checks and remaining editorial or rights questions. For a review, report observed findings and what was outside the checks. Distinguish inferred decisions from accepted choices and video acceptance from publication.

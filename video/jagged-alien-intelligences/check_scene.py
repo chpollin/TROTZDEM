@@ -10,27 +10,19 @@ No images, videos or generated measurements are written. See the production
 document for the selected recording and the immutable-texture decision.
 """
 
-import hashlib
 import sys
-from io import BytesIO
 from pathlib import Path
 
-from PIL import Image
-from playwright.sync_api import Browser, Page, sync_playwright
+from playwright.sync_api import Browser, sync_playwright
 
 SONG = Path(__file__).resolve().parent
 TOOLS = SONG.parent / "tools"
 # Reuse the existing flat pipeline directly, without packaging or a second exporter.
 sys.path.insert(0, str(TOOLS))
-from render import grab, module_server, open_page  # noqa: E402
+from check_frames import decoded_digest as _pixels  # noqa: E402
+from render import module_server, open_page  # noqa: E402
 
 TIMES = (0, 10.46, 23.92, 68.9, 98.88, 138.74, 146, 153.22, 160.7, 166.74, 180)
-
-
-def _pixels(page: Page, seconds: float) -> bytes:
-    with Image.open(BytesIO(grab(page, seconds))) as image:
-        assert image.size == (1920, 1080), "Unexpected renderer frame dimensions"
-        return hashlib.sha256(image.convert("RGBA").tobytes()).digest()
 
 
 def _check_pixels(browser: Browser, base_url: str) -> None:

@@ -140,4 +140,9 @@ const PAPER = {
 };
 
 const SCENE_END = 170.68;
+
+// Keep the unsung editorial event out of the synced caption track.
+const PAGE_CUES = LINES.map(({ t: start, e, s: text, sung }, index) => ({
+  start, end: e ?? LINES[index + 1]?.t ?? SCENE_END, text, sung,
+})).filter(({ sung }) => sung !== false);
 const SCENE_TITLE = "Promptotyping";

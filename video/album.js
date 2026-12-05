@@ -1,6 +1,7 @@
 /**
  * @typedef {{ slug: string, title: string, duration: number, video: string, poster: string, thumb?: string, accent: string, note?: string, sources?: { text: string, url: string }[], style: string, making: string, lyrics: string, live?: string }} Song
- * @typedef {{ rate: number, envelope: number[], cues: [number, number][] }} Live
+ * @typedef {[number, number] | [number, number[], string, number]} PageCue
+ * @typedef {{ rate: number, envelope: number[], cues: PageCue[] }} Live
  */
 
 const player = /** @type {HTMLVideoElement} */ (document.getElementById("player"));
@@ -40,7 +41,7 @@ const liveCache = new Map();
 let live = null;
 /** @type {HTMLElement[]} */
 let lineEls = [];
-let currentLine = -1;
+let currentCue = -1;
 let glow = 0;
 let glowText = "0.000";
 let lastPaint = 0;
@@ -97,7 +98,7 @@ function renderLyrics(text) {
   });
   lyrics.replaceChildren(...lineEls);
   lyrics.classList.remove("is-live");
-  currentLine = -1;
+  currentCue = -1;
 }
 
 /** @param {boolean} hasCues */
@@ -122,7 +123,7 @@ async function loadLive(song) {
     } catch (error) {
       // without live data the lyrics stay plain text, which is enough to read along
       console.warn("live data unavailable", error);
-      defaultLyricsOpen(false);
+      if (player.dataset.slug === song.slug) defaultLyricsOpen(false);
       return;
     }
     liveCache.set(song.slug, data);
@@ -130,31 +131,39 @@ async function loadLive(song) {
   // another title may have been chosen while this one loaded
   if (player.dataset.slug !== song.slug) return;
   live = data;
-  // a line with a cue becomes a button that seeks the video to where the line is sung
-  for (const [time, index] of data.cues) {
-    const el = lineEls[index];
-    if (!el) continue;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "line cue";
-    button.dataset.time = String(time);
-    button.textContent = el.textContent;
-    el.replaceWith(button);
-    lineEls[index] = button;
-  }
+  data.cues.forEach((cue, k) => {
+    const [time, , caption, end] = cue;
+    const indices = cueLines(cue);
+    for (const index of indices) {
+      const el = lineEls[index];
+      if (!el) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "line cue";
+      button.dataset.time = String(time);
+      button.textContent = el.textContent;
+      el.replaceWith(button);
+      lineEls[index] = button;
+    }
+    const text = caption ?? lineEls[indices[0]]?.textContent.trim();
+    const next = data.cues[k + 1]?.[0] ?? song.duration;
+    const until = end ?? Math.min(next, time + CAPTION_MAX);
+    if (text && until > time) captions.addCue(new VTTCue(time, until, text));
+  });
   lyrics.classList.toggle("is-live", data.cues.length > 0);
   defaultLyricsOpen(data.cues.length > 0);
-  data.cues.forEach(([time, index], k) => {
-    const text = lineEls[index]?.textContent.trim();
-    if (!text) return;
-    const next = data.cues[k + 1]?.[0] ?? song.duration;
-    captions.addCue(new VTTCue(time, Math.min(next, time + CAPTION_MAX), text));
-  });
   update();
 }
 
-function scrollToLine() {
-  const el = lineEls[currentLine];
+/** @param {PageCue | undefined} cue */
+function cueLines(cue) {
+  if (!cue) return [];
+  return Array.isArray(cue[1]) ? cue[1] : [cue[1]];
+}
+
+/** @param {number} index */
+function scrollToLine(index) {
+  const el = lineEls[index];
   if (!el || !lyricsPanel.open) return;
   lyrics.scrollTo({ top: el.offsetTop - lyrics.clientHeight / 2, behavior: calm.matches ? "auto" : "smooth" });
 }
@@ -188,15 +197,16 @@ function update() {
   }
   weather(glow);
   let index = -1;
-  for (const [time, line] of live.cues) {
-    if (time > t + 0.1) break;
-    index = line;
+  for (const [k, [time, , , end]] of live.cues.entries()) {
+    if (time > t + (end === undefined ? 0.1 : 0)) break;
+    index = end === undefined || t < end ? k : -1;
   }
-  if (index === currentLine) return;
-  lineEls[currentLine]?.classList.remove("is-current");
-  currentLine = index;
-  lineEls[index]?.classList.add("is-current");
-  scrollToLine();
+  if (index === currentCue) return;
+  for (const line of cueLines(live.cues[currentCue])) lineEls[line]?.classList.remove("is-current");
+  currentCue = index;
+  const lines = cueLines(live.cues[index]);
+  for (const line of lines) lineEls[line]?.classList.add("is-current");
+  if (lines.length) scrollToLine(lines[0]);
 }
 
 /** @param {number} now */

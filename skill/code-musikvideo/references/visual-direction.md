@@ -30,6 +30,10 @@ Distinguish the musical transition, visual change and intended reading. Some ima
 
 ## Review the treatment before expanding it
 
-Use a small set of representative keyframes or a short sequence to inspect the main relationship and the strongest state change. Review recognisability, emotional tone, readable text and visual continuity. Expand once the treatment is coherent. Use targeted variants when there is a real open decision, and preserve accepted choices across later assets.
+Before building the full scene, make a short motion probe of the decisive action. Use the selected recording where available. If no recording has been chosen, label the probe's timing provisional. For a returning refrain, compare enough of two occurrences to see how the second changes the relationship. For a turning point, include enough before and after to see what becomes possible or impossible.
 
-Inspect a sequence as motion as well as isolated images. A polished still cannot establish intelligible progression. For a comprehension review, ask what happened before revealing the intended explanation. Keep aesthetic preference, source accuracy and comprehension findings separate. Without an actual viewer response, describe comprehension as an intended reading.
+At the intended playback size, check which detail must be read, how long it stays legible, and what can be understood through motion alone. Use stills for composition and a moving probe for the change. Expand once the probe supports the treatment. Use targeted variants for a real open decision.
+
+For a comprehension review, ask what happened before explaining the intended reading. Keep aesthetic preference, source accuracy and comprehension findings separate. Without an actual viewer response, describe comprehension as an intended reading.
+
+In TROTZDEM, Sycophancy keeps the same comparison interface while the choice continues after the person is absent. Super Intelligence holds a single mark in place while the devices and the human gestures change. The first production study of Super Intelligence rendered successfully but felt repetitive to the operator. A short sequence containing the change of device and gesture is a better conceptual test than a technically finished shot of one channel.

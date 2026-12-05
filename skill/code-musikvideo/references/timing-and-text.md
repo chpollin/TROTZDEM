@@ -20,6 +20,8 @@ The corrected timeline is the maintained authority for text and timing used in t
 
 Inspect the actual downstream builder. A companion page that independently reads raw forced alignment can reintroduce a rejected onset even while the video and SRT are correct. Compare representative corrected passages across consumers. A shared filename does not establish shared timing. Adopt the smallest existing export path; avoid hand-maintained parallel timestamp lists.
 
+For a phrase caption spanning several author lines, keep those lines readable in the player and give them a common seek time. Use the caption's maintained wording and interval for the caption track. Preserve a documented fallback for older material. A failed export from an opted-in timeline should surface the failure so that raw alignment cannot take over silently.
+
 ## Review with the selected recording
 
 Drive preview position from audio.currentTime. Explicit frame seeking is a separate render operation. Confirm seeking, pauses, end behaviour and visible failure when a required source is missing. Derived loudness or other analysis must be regenerated from the selected audio and loaded consistently by preview and renderer.

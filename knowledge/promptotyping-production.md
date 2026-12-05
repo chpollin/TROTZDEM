@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: draft
 created: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-05
 language: en
 generated-with: Claude Code (Claude Opus 5.5)
 related: [songwriting-guidelines.md, video-pipeline-architecture.md, journal.md]
@@ -92,7 +92,7 @@ The operator supplied the recording as an MP3 on 2026-10-29. Its path, hash and 
 
 Checks run on 2026-10-29: `node --check` on scene, timeline and analysis; stills at fifteen moments across every section, inspected as contact sheets, which led to fixes for overflowing map labels, overlapping timeline rows, the profile covering the handwriting, the diff colliding with the commit line and an overlong scream line; identical PNG hashes for the same times rendered in different orders and in a fresh browser context; a full render with two workers plus the 720p copy; ffprobe of the export (1920×1080, 30 fps, video 170.70 s, audio 170.68 s); a full ffmpeg decode without errors; and frames extracted from the export at 49, 88.6, 134, 146 and 161 s that match the stills. Perceptual sync has not been checked by listening. The lines marked in timeline.js need a listening pass.
 
-Accent `#3fe0a8` and the paper title page with the real title and name are implemented as proposed and remain the operator's decision. The video is not integrated into the album page.
+Accent `#3fe0a8` and the paper title page with the real title and name are implemented as proposed and remain the operator's decision. This describes the state before the revision below.
 
 ## Revision on 2026-10-29
 
@@ -100,4 +100,4 @@ After the first render the operator asked for more consistency and a stronger ae
 
 Two independent reviews by a Fable 5.1 subagent, each from frames extracted from the export and the code, preceded and followed the revision. The second found the validated plan drifting out of the stage during the rush, warm paper appearing before recognition (paper title page, dissolving plans), two counters showing different numbers, "Nein." covering a map label, the red line crossing the terminal question, a blurred crossfade from typed to handwritten text, a weak start of version three, stacks and older rings too faint at 720p, and an unreadable footnote. All were fixed. On its advice the gloss "Er-innerung" and the repeated commit line were cut; the other four glosses stay as the operator asked for the Hegel reading to be visible.
 
-Checks after the revision: stills at every section and at each fixed moment, identical PNG hashes across render orders and a fresh browser context, a full render with two workers plus the 720p copy, ffprobe (video 170.70 s, audio 170.68 s), a full decode without errors. Album integration was built with tools/build_album.py; all earlier album entries are unchanged. Listening acceptance is open.
+Checks after the revision: stills at every section and at each fixed moment, identical PNG hashes across render orders and a fresh browser context, a full render with two workers plus the 720p copy, ffprobe (video 170.70 s, audio 170.68 s), a full decode without errors. Album integration was built with tools/build_album.py; all earlier album entries were unchanged. The [album entry](https://chpollin.github.io/TROTZDEM/#promptotyping) and release encode are public. The page cue export uses the scene's classic timeline and leaves the unsung specification update without a seek time. Listening acceptance is open.

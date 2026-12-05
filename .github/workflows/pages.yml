@@ -1,9 +1,8 @@
 name: Deploy Pages
 
-# Publishes only the reader-facing files. Project knowledge, agent
-# instructions, READMEs, production scripts and the local production preview
-# with its working files stay in the repository but are not copied into the
-# published tree. suno-lyrics.txt stays, because scene.js loads it. Requires the Pages source "GitHub Actions".
+# Assemble reader-facing files only. Release MP4s and source code are linked
+# from the page. Local players, scenes and project knowledge stay in the repo.
+# Requires the Pages source "GitHub Actions".
 
 on:
   push:
@@ -27,9 +26,11 @@ jobs:
       - name: Assemble the published tree
         run: |
           mkdir _site
-          git ls-files -z \
-            | grep -zvE '^(\.github/|knowledge/|CLAUDE\.md$|README\.md$|video/README\.md$|video/tools/)|(^|/)\.(gitignore|nojekyll)$|\.(py|mjs)$' \
-            | grep -zvE '/(preview\.(html|js|css)|cue-sheet\.json|source-manifest\.json|style-prompt\.txt|lyrics\.srt)$' \
+          git ls-files -z -- \
+            index.html chat.html style.css favicon.png apple-touch-icon.png trotzdem-cover.webp img/ \
+            video/index.html video/album.css video/album.js video/album.json \
+            video/fonts/ video/posters/ video/live/ \
+            skill/code-musikvideo/SKILL.md skill/code-musikvideo/references/ skill/code-musikvideo/evals/cases.json \
             | xargs -0 cp --parents -t _site
       - uses: actions/upload-pages-artifact@v3
         with:

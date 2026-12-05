@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: draft
 created: 2026-10-02
-updated: 2026-10-20
+updated: 2026-12-05
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5), Codex
@@ -17,7 +17,7 @@ related: [INDEX.md, project.md]
 
 # Video Pipeline Architecture
 
-Every music video on the album page is a JavaScript program that paints each frame of the song onto a canvas as a function of time. No image or video model and no prepared footage or graphics are involved. Python prepares the material (vocal separation, lyric alignment, audio analysis) and drives the rendering, a headless browser executes the scene frame by frame, and ffmpeg encodes the frames together with the audio. The code was written by Claude Opus 5.5 in Claude Code, one agent per song. The code lives in `video/`, and [video/README.md](../video/README.md) carries the commands.
+A JavaScript scene paints every frame of each video as a function of time. The original scenes draw their graphics in code. Jagged Alien Intelligences adds generated image layers and Super Intelligence adds photographs with recorded provenance. Python prepares the material and drives headless Chromium. ffmpeg combines the browser frames with audio. [Video commands](../video/README.md) document the local pipeline.
 
 ## Data flow
 
@@ -70,7 +70,7 @@ All results go into `source/timing-report.md`. The aligner tends to stretch the 
 
 `scene.js` exports `drawScene(ctx, t)` on a 1920×1080 canvas. The function is pure, the image depends only on `t`, the timeline and the analysis data. Randomness comes from seeded generators (mulberry32), so a frame renders identically on every run and in every parallel worker. This property is what allows frames to be rendered out of order and in parallel segments.
 
-Each song is staged inside one interface of its own (browser window, terminal, chat, editor, chart), without real brands or product UI. Lyrics are set in Redaction, whose seven damage grades carry decay and restoration across the series, and interface text in Space Mono. Both fonts are vendored under the SIL Open Font License. The accent colour of each video is recorded in `songs.json` and taken over by the album page.
+The original scenes stage each song in a drawn interface such as a browser window, an editor or a chart. The project keeps its album-specific typography and interface decisions. The [Super Intelligence production record](super-intelligence-production.md#treatment) documents the authorised exception. Fonts are vendored under the SIL Open Font License. Each entry's accent in `songs.json` is reused by the album page.
 
 Songs mix German and English. The alignment runs in German by default, so English lines are checked in short windows with Whisper set to English. Spoken lines and whispered thinking tokens are timed from the vocal loudness where Whisper fails. An offscreen canvas that draws text, such as a tile repeated across the frame, is built on first use and cached, because `scene.js` loads before the player has resolved the fonts and an early tile would carry a fallback font.
 
@@ -84,7 +84,9 @@ Songs mix German and English. The alignment runs in German by default, so Englis
 
 `tools/build_album.py` collects every song with a rendered video into `video/album.json` with title, duration, poster, accent, Suno prompt, display lyrics, the paragraph from `<slug>/making.txt` and an optional context note (`note` in `songs.json`). By default it points the page at the release `videos` and encodes a smaller web version (CRF 28, AAC 192 kbit/s, faststart) into `web/`, which is uploaded to the GitHub release `videos` with `gh release upload`. Interrupted encodes and renders are written to `*.part` files and only replace the target on success. `--local` points the page at the local renders for a preview and is never committed. It also writes a small thumbnail per song into `posters/thumbs/` for the track list, and an optional `title` in `songs.json` replaces the title from Suno. The videos are too large for the repository, and release assets answer byte-range requests, so the browser can seek.
 
-The album page is the repository's `index.html`, served by GitHub Pages from `main` at https://chpollin.github.io/TROTZDEM/. The workflow `.github/workflows/pages.yml` publishes only the reader-facing files and leaves `knowledge/`, `CLAUDE.md`, the READMEs, `video/tools/`, Python and Node scripts and the local production preview with its working files (`preview.*`, `cue-sheet.json`, `source-manifest.json`, `style-prompt.txt`, `lyrics.srt`) out of the published tree. It is a no-build page with an ES module (`video/album.js`) and one stylesheet (`video/album.css`). Each song is addressable as `#<slug>`, the accent colour transitions between songs through a registered custom property, and lyrics and Suno prompt sit in collapsed `details` elements. For each song `build_album.py` also writes `video/live/<slug>.json` with the loudness envelope at 10 Hz and the onset of every sung line from `source/align.json`. The page loads it while the song plays, lets the background glow with the loudness, highlights the sung line, seeks when a line is clicked and offers the lines as a captions track in the player.
+The static album at https://chpollin.github.io/TROTZDEM/ plays rendered release MP4s, links to the scenes on GitHub and addresses songs by `#<slug>`. The Pages workflow assembles the reader-facing HTML, player assets, generated data and public skill. It excludes project knowledge, production inputs and the local scene player. Its filter applies when the repository's Pages source is GitHub Actions.
+
+For tracks with a maintained page cue export, `build_album.py` combines the existing loudness envelope with caption intervals from `PAGE_CUES`. The captions track uses that wording and interval. The corresponding author lines remain visible and seek to the common onset when several lines share a caption. Tracks without this contract keep their legacy alignment. The `--refresh-cues` route updates the opted-in entries using the existing album data and leaves the release encodes and unrelated track files alone.
 
 ## Agentic workflow
 
@@ -96,13 +98,13 @@ Whisper hallucinates on sung passages ("Thanks for watching!" where nothing is s
 
 ## Transfer to other video projects
 
-The transferable method binds a recoverable source to an evidenced timeline, a deterministic frame function and inspected exports. Music uses measured audio anchors, a silent explainer uses readable editorial durations, and advertising binds its claims and design to an accepted offer and brand. The executable procedure is maintained in [code-musikvideo](../skill/code-musikvideo/SKILL.md), with conditional [format guidance](../skill/code-musikvideo/references/video-formats.md), [visual direction](../skill/code-musikvideo/references/visual-direction.md), [hybrid asset preparation](../skill/code-musikvideo/references/hybrid-assets.md) and [timing/text guidance](../skill/code-musikvideo/references/timing-and-text.md). Album-specific interface staging, typography and the exclusion of real brands apply to TROTZDEM itself.
+The transferable method binds a recoverable source to an evidenced timeline, a deterministic frame function and inspected exports. Music uses measured audio anchors, a silent explainer uses readable editorial durations, and advertising binds its claims and design to an accepted offer and brand. The executable procedure is published as [code-musikvideo](../skill/code-musikvideo/SKILL.md), with conditional [format guidance](../skill/code-musikvideo/references/video-formats.md), [visual direction](../skill/code-musikvideo/references/visual-direction.md), [hybrid asset preparation](../skill/code-musikvideo/references/hybrid-assets.md) and [timing/text guidance](../skill/code-musikvideo/references/timing-and-text.md). Album-specific interface staging, typography and the exclusion of real brands apply to TROTZDEM itself.
 
 Timing evidence distinguishes measured onsets, word readings, metrical anchors and editorial decisions. Changing the audio take or cut requires renewed timing checks. Retiming data and copy belong in the timeline. Inputs and their provenance need recoverable storage even when excluded from Git, while generated measurements and exports have a regeneration path. A remote is independent of local knowledge maintenance and does not by itself establish a backup of ignored source material.
 
 Technical checks cover executable prerequisites, script syntax, image and font readiness, frame-order independence, stream durations and inspected delivery crops. Repeat a frame after another time and in a fresh browser context. A deterministic frame test can fail even when the player loads without errors. Editorial acceptance, source-reading judgement, rights clearance and publication remain separate gates. Observed checks and limits are recorded in [video-method-verification.md](video-method-verification.md).
 
-The skill keeps its published name and canonical source under `skill/code-musikvideo/`. The vault register links this repository as an external maintenance source. On the operator's Windows setup, distribute this directory through the existing vault `scripts/sync-skills.ps1`, passing this repository's `skill/` as `-SourceSkillRoot` and the intended personal skill roots as `-TargetSkillRoots`. Run `-DryRun` first and verify it again afterwards. This scoped rollout does not synchronise unrelated vault skills or change the album's publication state. Automatic selection must be observed in a fresh agent session separately from the file comparison.
+The vault's `.claude/skills/code-musikvideo/` is the maintenance and rollout source. This repository mirrors the complete skill folder for public reuse. Use the vault's existing skill sync and check the copies by content. Automatic selection in a fresh agent session is a separate observation.
 
 ## Environment
 
@@ -112,4 +114,4 @@ Preparation runs in a separate venv `video/.venv` with CUDA torch, pinned to 2.8
 
 Jagged Alien Intelligences extends the earlier code-only workflow with supplied or generated source image layers. Image material and exact code typography have separate roles. Its renderer uses explicit --module mode and one shared loopback server, awaiting decoded assets and fonts before exposing renderFrame. Existing classic scenes retain their loading path. The rupture image is prepared as an immutable raster source after a first-use pixel mismatch was reproduced and resolved. Its actual browser regression lives beside the scene. See [the production record](jagged-alien-intelligences-production.md).
 
-The revised method calls for downstream captions and page cues to consume maintained timing. The older album builder still reads raw forced alignment, so it does not yet satisfy that shared-source instruction for corrected Jagged cues. Method maintenance does not silently migrate existing consumers.
+The same cue export supports the two module timelines and the classic Promptotyping timeline. See [the dated verification](video-method-verification.md) for what was exercised and the remaining listening checks.

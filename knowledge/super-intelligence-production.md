@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: draft
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-05
 language: en
 generated-with: Claude Code (Claude Fable 5.2)
 related: [songwriting-guidelines.md, video-pipeline-architecture.md, journal.md]
@@ -87,14 +87,13 @@ From `video/` the song renders with the existing environment.
 ```powershell
 .venv\Scripts\python tools\prepare_local.py super-intelligence --language en
 .venv\Scripts\python tools\render.py super-intelligence --module --workers 2 --phone
-.venv\Scripts\python tools\super-intelligence\repeat_check.py
-node --input-type=module -e "import { TL } from './super-intelligence/timeline.js'; import fs from 'node:fs'; fs.writeFileSync('super-intelligence/cues.json', JSON.stringify(TL.lines.map(l => [l.t, l.text])) + '\n');"
+python tools/check_frames.py super-intelligence 43 47.6 169.5 185.5 --module
 .venv\Scripts\python tools\build_album.py
 ```
 
 The scene is an ES module that decodes its images before the first frame and draws from one native-resolution raster copy per image, so it renders with `--module`. On 2026-11-14 the syntax check passed, and a repeatability check over thirty times across the song, including the first use of every kind of image, returned identical frames in repeated order and in a fresh page. Stills from every section were inspected as contact sheets and two frames at larger size. Nobody has listened to the take against the picture, so perceptual sync is unverified. The export checks are recorded in the journal.
 
-The album builder took its line cues for the page from the raw forced alignment, which ran wrong in the bridge. It now reads `cues.json` beside the scene where a song provides one. The file is written from `timeline.js` and has to be written again whenever the timeline changes.
+The first correction of the bridge used a separate `cues.json` snapshot. The build now reads `PAGE_CUES` directly from the maintained timeline. Use `tools/build_album.py --refresh-cues` to update the existing album's cues without rendering or encoding again.
 
 ## Album entry and publication
 

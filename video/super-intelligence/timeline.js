@@ -76,3 +76,13 @@ export const TL = {
   ],
 };
 export const SCENE_END = 226.0;
+
+// Keep the untimed backing words in the written lyric, outside the timed caption.
+export const PAGE_CUES = TL.lines.map(({ t: start, e, text, s }, index) => ({
+  start,
+  end: e ?? TL.lines[index + 1]?.t ?? SCENE_END,
+  text,
+  sourceLines: text === "Hands off the wheel, and I let go." && s !== "ch3"
+    ? [text + " (ha ha)"]
+    : [text],
+}));

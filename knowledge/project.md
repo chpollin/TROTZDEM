@@ -8,7 +8,7 @@ method:
   url: https://dhcraft.org/Promptotyping/
 status: draft
 created: 2026-10-02
-updated: 2026-10-20
+updated: 2026-12-05
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Opus 5.5)
@@ -27,12 +27,12 @@ The page states exactly what is AI-generated.
 
 - Music by Suno, v5 and later.
 - The earlier lyrics are by Claude Opus, from the operator's prompts and reflections and supplemented by deep-research results. Jagged Alien Intelligences was developed in dialogue with Codex. Selection, assembly and prompting are the operator's.
-- The earlier videos and website were written by Claude Opus 5.5 in Claude Code. Jagged Alien Intelligences was developed in dialogue with Codex, with gpt-6.1-sol subagents, and uses the integrated image generation in Codex for its image layers and code for animation. Its exact image provenance is in the song source manifest. Each video remains a program, linked through its `scene.js`.
+- The earlier videos and website were written in Claude Code. Jagged Alien Intelligences uses Codex-generated layers and code animation. Super Intelligence combines freely licensed and public-domain photographs with code, with attributions in the published video. Their [production records](INDEX.md#documents) document the sources. The album links to the source scene for every video.
 - The work was done with context and agentic engineering and is at the same time entirely vibe coded.
 
 ## Context notes and warnings
 
-The videos carry no content warnings, help cards or end cards. The operator removed them because the songs are not meant as suicidal content.
+The operator removed the content warnings, help cards and end cards from the original videos. The [Super Intelligence production record](super-intelligence-production.md#treatment) documents its authorised credits and image use.
 
 A song whose text is deliberately provocative gets a short context note on the page, held as `note` in `video/songs.json` and shown above the paragraph on how the video is made. "The Bitter Lesson" carries one, because its AI-generated lyrics exaggerate the thesis of Sutton's essay (2019) into lines such as "COMPUTE SCHLÄGT JEDEN MENSCHEN".
 
@@ -42,12 +42,12 @@ A song that draws on research or a documented incident lists the works it relies
 
 ## Material and rights
 
-The songs come from the Suno playlist "chrisi-trotzdem", https://suno.com/playlist/6c2e6236-5308-4e05-ba6b-97db23604473. Suno's terms allow public and commercial use only of audio downloaded through the official download on a paid plan. The first album videos use the audio of the public clip videos, while the songs added from October 2026 on use the official download. For the older songs, replacing `source/audio.wav` with the official download and rendering again is the route before use beyond sharing with friends.
+The songs come from the Suno playlist "chrisi-trotzdem", https://suno.com/playlist/6c2e6236-5308-4e05-ba6b-97db23604473. Suno's terms allow public and commercial use only of audio downloaded through the official download on a paid plan. The first album videos use public clip audio. The later productions record their selected sources individually. For Promptotyping, the provenance of the supplied MP3 remains open. For the older songs, replacing `source/audio.wav` with the official download and rendering again is the route before use beyond sharing with friends.
 
 Code is MIT licensed, text and documentation CC BY 4.0. The vendored fonts keep the SIL Open Font License. The songs, their audio and lyrics are not covered.
 
 ## Sharing
 
-The page is shared with friends and announced on social media. For people who want to try it themselves, the page offers the Claude Code skill `skill/code-musikvideo/SKILL.md` for download together with a start prompt. The skill uses `video/tools/prepare_local.py` for songs outside the Suno playlist.
+The page is shared with friends and announced on social media. The [code-musikvideo folder](../skill/code-musikvideo/) provides the skill and its references. The page links to the folder and offers a start prompt.
 
 The same pipeline produced the videos for "weil ich schon an mir selbst zweifle" by hidden by the grapes in a separate local repository, `hidden-by-the-grapes`, in several variations (chalk without text, chalk with handwritten lyrics, kinetic typography, linocut).
