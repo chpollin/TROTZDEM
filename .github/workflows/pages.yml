@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir _site
           git ls-files -z \
-            | grep -zvE '^(\.github/|knowledge/|CLAUDE\.md$|README\.md$|video/README\.md$|video/tools/)|(^|/)\.(gitignore|nojekyll)$|\.(py|mjs)$' \
+            | grep -zvE '^(\.github/|knowledge/|_config\.yml$|skill-download\.txt$|AGENTS\.md$|Codex\.local\.md$|CLAUDE\.md$|README\.md$|video/README\.md$|video/tools/)|(^|/)\.(gitignore|nojekyll)$|\.(py|mjs)$' \
             | grep -zvE '/(preview\.(html|js|css)|cue-sheet\.json|source-manifest\.json|style-prompt\.txt|lyrics\.srt)$' \
             | xargs -0 cp --parents -t _site
       - uses: actions/upload-pages-artifact@v3

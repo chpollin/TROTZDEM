@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /skill/code-musikvideo/SKILL.md
+---
+{% include_relative skill/code-musikvideo/SKILL.md %}

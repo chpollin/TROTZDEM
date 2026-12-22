@@ -1,0 +1,19 @@
+# Branch-based Pages builds run alongside the curated deployment workflow.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - AGENTS.md
+  - Codex.local.md
+  - video/README.md
+  - skill/code-musikvideo/SKILL.md
+  - knowledge
+  - video/tools
+  - "*.py"
+  - "*.mjs"
+  - "*/preview.html"
+  - "*/preview.js"
+  - "*/preview.css"
+  - "*/cue-sheet.json"
+  - "*/source-manifest.json"
+  - "*/style-prompt.txt"
+  - "*/lyrics.srt"
