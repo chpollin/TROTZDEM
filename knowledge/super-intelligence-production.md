@@ -102,4 +102,4 @@ The album builder took its line cues for the page from the raw forced alignment,
 
 The web encode is an asset of the release `videos`, and the song is on the album page. Under `video/tools/super-intelligence/` lie the Commons search, the fetch pattern for images with their licence record, the check of the licence templates on the file pages, the frame repeatability check and the album page check.
 
-The public site also serves this document and the rest of `knowledge/`, because GitHub Pages still builds in legacy mode. The filtering workflow takes effect once the Pages source is set to GitHub Actions.
+The public site does not serve this document, see the section Publishing of [video-pipeline-architecture.md](video-pipeline-architecture.md).

@@ -16,7 +16,7 @@ related: [songwriting-guidelines.md, video-pipeline-architecture.md, journal.md]
 
 # Promptotyping Production
 
-Treatment and production plan for the song Promptotyping, a companion to the operator's paper on Promptotyping. The operator accepted the core reading on 2026-10-29: it is intoxicating that one can now build everything oneself, and the real work is no longer building but checking, which stays with oneself. The treatment below is implemented as a code-only classic scene in [video/promptotyping/](../video/promptotyping/) and rendered locally against the operator's recording.
+Treatment and production plan for the song Promptotyping, a companion to the operator's paper on Promptotyping. The operator accepted the core reading on 2026-10-29: it is intoxicating that one can now build everything oneself, and the real work is no longer building but checking, which stays with oneself. The treatment below is implemented as a code-only classic scene in [video/promptotyping/](../video/promptotyping/) and rendered against the operator's recording. The video has been on the album page since 2026-10-29.
 
 ## Maintained sources
 
@@ -92,7 +92,7 @@ The operator supplied the recording as an MP3 on 2026-10-29. Its path, hash and 
 
 Checks run on 2026-10-29: `node --check` on scene, timeline and analysis; stills at fifteen moments across every section, inspected as contact sheets, which led to fixes for overflowing map labels, overlapping timeline rows, the profile covering the handwriting, the diff colliding with the commit line and an overlong scream line; identical PNG hashes for the same times rendered in different orders and in a fresh browser context; a full render with two workers plus the 720p copy; ffprobe of the export (1920×1080, 30 fps, video 170.70 s, audio 170.68 s); a full ffmpeg decode without errors; and frames extracted from the export at 49, 88.6, 134, 146 and 161 s that match the stills. Perceptual sync has not been checked by listening. The lines marked in timeline.js need a listening pass.
 
-Accent `#3fe0a8` and the paper title page with the real title and name are implemented as proposed and remain the operator's decision. The video is not integrated into the album page.
+Accent `#3fe0a8` and the paper title page with the real title and name are implemented as proposed and remain the operator's decision.
 
 ## Revision on 2026-10-29
 
