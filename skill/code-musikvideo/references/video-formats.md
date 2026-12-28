@@ -14,7 +14,23 @@ Make the explanatory relationship observable through source-linked actions and l
 
 Keep the source image, published transcription, editorial expansion, norm-data match and own reading separate. A published expansion does not prove the shape of an abbreviation in the image. Put source references and unresolved readings in the project's source record. A local review can proceed while rights clearance for public use remains pending.
 
-The local `urkunde-video/urkunde/` project demonstrates a facsimile embedded as a data URI, source-backed annotation and a silent track. Its open image-rights and abbreviation questions remain human review items.
+The local `urkunde-video/urkunde/` project demonstrates a facsimile embedded as a data URI, source-backed annotation and a silent track. It is an internal example. Its image-rights and abbreviation questions are taken up only if it is to be published.
+
+Give an explanation one question and one real object, and keep the enlarged detail beside the word that explains it. Where speech explains the picture, follow the section on tutorials for sound and picture times.
+
+## Tutorial with real screens and speech
+
+A tutorial lets the viewer do something afterwards. Show the running tool with real data, begin with the case that needs it, and give each chapter one task. A drawn picture serves only what a screen cannot show.
+
+- Write the spoken text first and keep the evidence for each statement beside it. Perform every described step in the running tool before the script goes to the Human User, because plausible sentences about menus, storage places and views have proved wrong when tried.
+- Take screens and speech after the script is accepted. Speech is the expensive step, and each changed sentence moves the pictures after it.
+- Settle the voice with one chapter before recording the rest. A human recording and a synthetic voice are both possible. Check every recorded word against the script, and record without music underneath.
+- Tie picture changes to words of the script, so a new recording retimes the film.
+- Name a thing while it is seen and enlarge it. Set few words in the picture, at the object. Leave a pause of about two seconds after a step. Offer the spoken text as captions that can be switched off.
+- Say in the film or its evidence record where a waiting time was cut or a step was prepared.
+- Give text and stills to a reader without prior knowledge before the full render, and change what is misread. An agent's answer is a check of the text and does not establish what a human viewer understands.
+
+The local `projekt-videos` project holds the tools of this route, the order of work in `knowledge/next-video.md` and the standards with their sources in `knowledge/standards.md`. Its voice and its viewer are decisions of that project.
 
 ## Promotional and brand video
 
@@ -24,4 +40,4 @@ Distinguish a shorter cut or different musical arrangement from a series whose e
 
 Read the project's decisions before choosing sung advertising copy, instrumental music or speech. Synthetic speech and music require their own source, licence and suitability checks. Attribution should describe what was generated and what was rendered from code.
 
-The local `dhcraft-promo/knowledge/advert-videos.md` records the operator's decisions for sober tone, du, a common brand line and attribution. The main and short spots use sung English copy, while the explainer and case story use instrumental beds. These choices remain project-specific. Check 16:9 and 1:1 separately, including attribution and the closing call to action. The existing centre square is a project layout decision, not a safe area for every possible aspect ratio.
+The local `dhcraft-promo/knowledge/advert-videos.md` records the Human User's decisions for sober tone, du, a common brand line and attribution. The main and short spots use sung English copy, while the explainer and case story use instrumental beds. These choices remain project-specific. Check 16:9 and 1:1 separately, including attribution and the closing call to action. The existing centre square is a project layout decision, not a safe area for every possible aspect ratio.

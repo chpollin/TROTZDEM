@@ -187,5 +187,18 @@
       "Browser failure-path check"
     ],
     "expected": "Show the dependency failure, keep independent text accessible and disable unusable playback controls. Do not silently replace missing measured data or claim the text is visible without checking."
+  },
+  {
+    "id": "tutorial-before-recording",
+    "request": "Make a tutorial that shows how to correct a transcription error in an editor. The script is a draft and no voice has been chosen.",
+    "inputs": [
+      "projekt-videos/knowledge/next-video.md",
+      "projekt-videos/knowledge/standards.md",
+      "projekt-videos/teicrafter/tutorial-script.md"
+    ],
+    "prerequisites": [
+      "Running editor for trying the steps"
+    ],
+    "expected": "Choose the route with real screens and speech. Try the described steps, present the script, and settle the voice with one chapter. Do not capture or speak the whole film before the script is accepted."
   }
 ]

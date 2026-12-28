@@ -6,7 +6,7 @@ Use this reference for a new treatment or a material conceptual change. Reuse ac
 
 Extract purpose, audience, central conflict or explanatory relationship, emotional movement, retained motifs and delivery constraints from the commission and source. Keep the brief in the project's existing production note. Mark reversible assumptions. Ask for information only where the answer changes a consequential choice. Genre adjectives alone do not determine imagery.
 
-Distinguish a reference's transferable qualities from its literal subjects. A preferred engraving may establish materiality and line density without prescribing a chalkboard or historical setting. A supplied logo may require exact use. Record which properties the operator actually accepted.
+Distinguish a reference's transferable qualities from its literal subjects. A preferred engraving may establish materiality and line density without prescribing a chalkboard or historical setting. A supplied logo may require exact use. Record which properties the Human User actually accepted.
 
 ## Translate content into actions
 
@@ -36,4 +36,4 @@ At the intended playback size, check which detail must be read, how long it stay
 
 For a comprehension review, ask what happened before explaining the intended reading. Keep aesthetic preference, source accuracy and comprehension findings separate. Without an actual viewer response, describe comprehension as an intended reading.
 
-In TROTZDEM, Sycophancy keeps the same comparison interface while the choice continues after the person is absent. Super Intelligence holds a single mark in place while the devices and the human gestures change. The first production study of Super Intelligence rendered successfully but felt repetitive to the operator. A short sequence containing the change of device and gesture is a better conceptual test than a technically finished shot of one channel.
+In TROTZDEM, Sycophancy keeps the same comparison interface while the choice continues after the person is absent. Super Intelligence holds a single mark in place while the devices and the human gestures change. The first production study of Super Intelligence rendered successfully but felt repetitive to the Human User. A short sequence containing the change of device and gesture is a better conceptual test than a technically finished shot of one channel.
